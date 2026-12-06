@@ -1,26 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 :root {
-  /* Palette from the TTF logo: midnight indigo disc, white monogram, gold "i". */
+  /* "Midnight & Gold": inspired by the TTF logo (indigo disc, white monogram,
+     gold "i"), pushed toward a deeper violet night with an ivory reading paper. */
   color-scheme: dark;
-  --bg:#07042f; --surface:#0d0951; --text:#f5f4ff; --muted:#b9b6e0;
-  --card:rgba(255,255,255,.05); --gold:#e9b84a; --gold-soft:#f1c964;
-  --blue:#a39eff; --line:rgba(233,184,74,.22); --royal:#1a138f;
-  --font-sans:"Inter",system-ui,sans-serif; --font-serif:"Cormorant Garamond",Georgia,serif;
+  --night:#0a0820; --deep:#120e36; --violet:#6d5dfc; --indigo:#4f46e5; --lilac:#bdb7ff;
+  --gold-hi:#f6c95e; --amber:#e39b2d; --ivory:#f7f2e8; --paper-ink:#16122f; --mint:#5ee6b8;
+  --bg:var(--night); --surface:var(--deep); --text:#f4f2ff; --muted:#aba7d2;
+  --card:rgba(255,255,255,.045); --gold:#f2bf4f; --gold-soft:#f6c95e;
+  --blue:var(--lilac); --line:rgba(189,183,255,.16); --royal:#1a138f;
+  --font-sans:"Inter",system-ui,sans-serif; --font-serif:"Instrument Serif",Georgia,serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
-@media(prefers-color-scheme:light) {
-  :root {color-scheme:light;--bg:#f8f7fc;--surface:#ffffff;--text:#0b0742;--muted:#4a4776;--card:rgba(9,5,64,.04);--gold:#9b6f0c;--gold-soft:#8a610a;--blue:#2b20b8;--line:rgba(9,5,64,.14);--royal:#1a138f;}
-}
+/* Ivory "paper" surface: articles and light sections. */
+.theme-paper{color-scheme:light;--bg:var(--ivory);--surface:#fffdf8;--text:var(--paper-ink);--muted:#5b5677;--card:rgba(22,18,47,.04);--gold:#a8700a;--gold-soft:#94620a;--blue:#4b3fd6;--line:rgba(22,18,47,.12);background:var(--bg);color:var(--text)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-weight:400;overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
-h1,h2,h3,h4{font-family:var(--font-serif);font-weight:300}
+h1,h2,h3,h4{font-family:var(--font-serif);font-weight:400;letter-spacing:-.01em}
 a,button{transition:color .2s,border-color .2s,background-color .2s,transform .25s}
 :focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 ::selection{background:var(--gold);color:var(--bg)}
-.ttf-eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);font-weight:500}
+.ttf-eyebrow{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:500}
 .ttf-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.35rem;border:1px solid var(--gold);color:var(--gold-soft);text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;font-weight:500}
 .ttf-button:hover{background:var(--gold);color:var(--bg)}
 .ttf-card{border:1px solid var(--line);background:var(--card);transition:transform .25s,border-color .25s}

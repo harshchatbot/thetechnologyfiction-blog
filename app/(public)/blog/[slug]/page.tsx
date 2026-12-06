@@ -10,6 +10,7 @@ import { TableOfContents } from "@/components/blog/table-of-contents";
 import { Container } from "@/components/layout/container";
 import { JsonLd } from "@/components/layout/json-ld";
 import { Card } from "@/components/ui/card";
+import { ArticleCta } from "@/components/blog/article-cta";
 import { getPostPageData, getPublishedPosts } from "@/lib/content/repository";
 import { buildPostMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
@@ -42,9 +43,9 @@ export default async function BlogPostPage({
   const { post, toc, comments, relatedPosts, previousPost, nextPost } = data;
 
   return (
-    <div className="pb-20">
+    <div className="theme-paper pb-20">
       <ReadingProgress />
-      <Container className="pt-8 sm:pt-10 lg:pt-12">
+      <Container className="pt-10 sm:pt-14 lg:pt-16">
         <JsonLd data={articleJsonLd(post)} />
         <JsonLd
           data={breadcrumbJsonLd([
@@ -62,6 +63,7 @@ export default async function BlogPostPage({
               <TableOfContents items={toc} />
             </div>
             <RichContentRenderer content={post.content} />
+            <ArticleCta topic={post.title} />
             <Card className="overflow-hidden p-4 sm:p-6">
               <SocialShare slug={post.slug} title={post.title} />
             </Card>
@@ -85,8 +87,10 @@ export default async function BlogPostPage({
             <RelatedPosts posts={relatedPosts} />
           </div>
 
-          <div className="hidden space-y-6 lg:block">
-            <TableOfContents items={toc} />
+          <div className="hidden lg:block">
+            <div className="sticky top-28 space-y-6">
+              <TableOfContents items={toc} />
+            </div>
           </div>
         </div>
       </Container>

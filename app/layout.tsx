@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import "@/app/globals.css";
+import "@/app/redesign.css";
 import { siteConfig } from "@/lib/content/site-config";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { JsonLd } from "@/components/layout/json-ld";

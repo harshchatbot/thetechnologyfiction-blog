@@ -1,4 +1,42 @@
 import Link from "next/link";
-import {Container} from "@/components/layout/container";
-import {BrandLogo} from "@/components/layout/brand-logo";
-export function Footer(){return <footer className="border-t py-12" style={{borderColor:"var(--line)",background:"var(--bg)",color:"var(--text)"}}><Container><div className="grid gap-10 md:grid-cols-2"><div><BrandLogo size={56} /><h2 className="mt-6 text-5xl">Learn. Practice. Grow.</h2><p className="ttf-muted mt-4 max-w-md text-sm leading-7">Practical Salesforce learning, thoughtful technology writing, and a free practice platform developed by Technical Architects.</p></div><nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm"><Link href="/roadmap">Roadmap</Link><Link href="/blog">Journal</Link><Link href="/salesforce-coaching">Coaching</Link><a href="https://orgready.in" target="_blank" rel="noopener noreferrer">OrgReady ↗</a><a href="mailto:hello@thetechnologyfiction.com">Contact</a><a href="https://wa.me/917976111087" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://www.techfilabs.com" target="_blank" rel="noopener">TechFi Labs ↗</a></nav></div><div className="ttf-muted mt-12 border-t pt-6 text-xs" style={{borderColor:"var(--line)"}}>© {new Date().getFullYear()} The Technology Fiction. All rights reserved. TechFi Labs is a unit of The Technology Fiction.</div></Container></footer>}
+import { BrandLogo } from "@/components/layout/brand-logo";
+
+export function Footer() {
+  return (
+    <footer className="ft">
+      <div className="ft-inner">
+        <div className="ft-top">
+          <div className="ft-brand">
+            <BrandLogo size={52} />
+            <p className="ft-tag">Learn. Practise. Grow.</p>
+            <p className="ft-copy">Practical Salesforce learning, thoughtful technology writing and a free practice platform built by Technical Architects. From Jaipur, for everyone.</p>
+          </div>
+          <nav aria-label="Footer navigation" className="ft-nav">
+            <div>
+              <p className="ttf-eyebrow">Learn</p>
+              <Link href="/roadmap">Free roadmap</Link>
+              <Link href="/blog">Journal</Link>
+              <a href="https://orgready.in" target="_blank" rel="noopener noreferrer">OrgReady ↗</a>
+            </div>
+            <div>
+              <p className="ttf-eyebrow">Grow</p>
+              <Link href="/salesforce-coaching">Coaching</Link>
+              <a href="mailto:hello@thetechnologyfiction.com">Email us</a>
+              <a href="https://wa.me/917976111087" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            </div>
+            <div>
+              <p className="ttf-eyebrow">Studio</p>
+              <a href="https://www.techfilabs.com" target="_blank" rel="noopener">TechFi Labs ↗</a>
+              <span className="ft-small">AI agents and Salesforce delivery, a unit of The Technology Fiction.</span>
+            </div>
+          </nav>
+        </div>
+        <p className="ft-word" aria-hidden="true">The Technology <em>Fiction</em></p>
+        <div className="ft-bottom">
+          <span>© {new Date().getFullYear()} The Technology Fiction. All rights reserved.</span>
+          <span>Salesforce is a trademark of Salesforce, Inc. This site is independent.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
