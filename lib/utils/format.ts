@@ -1,3 +1,4 @@
+import { canonicalSiteUrl } from "@/lib/content/site-config";
 export function formatDate(value?: string) {
   if (!value) return "Draft";
 
@@ -18,6 +19,5 @@ export function slugify(input: string) {
 }
 
 export function absoluteUrl(path = "/") {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  return new URL(path, siteUrl).toString();
+  return new URL(path, canonicalSiteUrl()).toString();
 }

@@ -3,14 +3,15 @@
 @tailwind components;
 @tailwind utilities;
 :root {
+  /* Palette from the TTF logo: midnight indigo disc, white monogram, gold "i". */
   color-scheme: dark;
-  --bg:#1c1d21; --text:#ececec; --muted:#a3a4aa;
-  --card:rgba(255,255,255,.055); --gold:#b9a273; --gold-soft:#cdb98a;
-  --blue:#8aa0bb; --line:rgba(185,162,115,.22);
+  --bg:#07042f; --surface:#0d0951; --text:#f5f4ff; --muted:#b9b6e0;
+  --card:rgba(255,255,255,.05); --gold:#e9b84a; --gold-soft:#f1c964;
+  --blue:#a39eff; --line:rgba(233,184,74,.22); --royal:#1a138f;
   --font-sans:"Inter",system-ui,sans-serif; --font-serif:"Cormorant Garamond",Georgia,serif;
 }
 @media(prefers-color-scheme:light) {
-  :root {color-scheme:light;--bg:#faf6ea;--text:#23252a;--muted:#555a63;--card:rgba(28,29,33,.045);--gold:#9a7410;--gold-soft:#87620b;--blue:#3f5f86;--line:rgba(154,116,16,.32);}
+  :root {color-scheme:light;--bg:#f8f7fc;--surface:#ffffff;--text:#0b0742;--muted:#4a4776;--card:rgba(9,5,64,.04);--gold:#9b6f0c;--gold-soft:#8a610a;--blue:#2b20b8;--line:rgba(9,5,64,.14);--royal:#1a138f;}
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-weight:400;overflow-x:clip}
@@ -70,7 +71,7 @@ a,button{transition:color .2s,border-color .2s,background-color .2s,transform .2
 .prose-article a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
 .prose-article a:hover{color:var(--text)}
 .prose-article :is(figcaption,blockquote footer){color:var(--muted)!important}
-.prose-article pre{color:#f4f4f4;background:#15161a;border:1px solid var(--line);border-radius:12px}
+.prose-article pre{color:#f4f4ff;background:#0b0840;border:1px solid var(--line);border-radius:12px}
 .prose-article pre code{color:inherit}
 .prose-article :is(img,video){max-width:100%}
 .ttf-page-loader{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);color:var(--text);padding:24px;text-align:center}
@@ -84,3 +85,12 @@ a,button{transition:color .2s,border-color .2s,background-color .2s,transform .2
 .ttf-page-loader__caption{font-size:.8rem;color:var(--muted)}
 @keyframes ttf-loader-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.ttf-page-loader__orbit{animation:none}}
+
+/* Brand mark */
+.ttf-logo{display:inline-flex;align-items:center;gap:.75rem;min-width:0}
+.ttf-logo img{flex:none;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.ttf-logo__name{font-size:.8rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.ttf-logo__name b{font-weight:500;color:var(--gold-soft)}
+.ttf-hero-logo{position:absolute;inset:33%;display:grid;place-items:center;border-radius:50%;box-shadow:0 0 0 1px var(--gold),0 30px 90px rgba(26,19,143,.55)}
+.ttf-hero-logo img{width:100%;height:100%;border-radius:50%}
+@media(max-width:420px){.ttf-logo{gap:.55rem}.ttf-logo img{width:34px;height:34px}.ttf-logo__name{font-size:.66rem;letter-spacing:.09em}}

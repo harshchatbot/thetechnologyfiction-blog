@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     title: siteConfig.defaultSeoTitle,
     description: siteConfig.defaultSeoDescription
   }),
+  // Favicons come from app/icon.png, app/apple-icon.png and app/favicon.ico (the TTF logo).
   verification: {
     google: siteConfig.googleSiteVerification,
     other: siteConfig.bingSiteVerification
@@ -20,11 +21,6 @@ export const metadata: Metadata = {
         }
       : undefined
   },
-  icons: {
-    icon: "/tech_fi_logo_512x512_image.jpeg",
-    shortcut: "/tech_fi_logo_512x512_image.jpeg",
-    apple: "/tech_fi_logo_512x512_image.jpeg"
-  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

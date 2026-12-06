@@ -61,7 +61,7 @@ export function ScrollFlythrough() {
             <div className="ttf-flight-ring ttf-flight-ring-one" />
             <div className="ttf-flight-ring ttf-flight-ring-two" />
             <div className="ttf-flight-ring ttf-flight-ring-three" />
-            <div className="ttf-flight-core">TTF</div>
+            <div className="ttf-flight-core"><img src="/brand/ttf-logo-192.png" alt="" width={90} height={90} style={{width:"100%",height:"100%",borderRadius:"50%"}} /></div>
             <span className="ttf-flight-label ttf-flight-label-one">Learn</span>
             <span className="ttf-flight-label ttf-flight-label-two">Practice</span>
             <span className="ttf-flight-label ttf-flight-label-three">Build</span>

@@ -1,3 +1,4 @@
+import { postCanonicalUrl } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/utils/format";
 import { siteConfig } from "@/lib/content/site-config";
 import type { Category, Post } from "@/types/content";
@@ -58,7 +59,7 @@ export function articleJsonLd(post: Post) {
       }
     },
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-    url: post.seo.canonicalUrl || absoluteUrl(`/blog/${post.slug}`),
+    url: postCanonicalUrl(post),
     articleSection: post.category.name,
     keywords: post.tags.map((tag) => tag.name).join(", "),
     inLanguage: "en",

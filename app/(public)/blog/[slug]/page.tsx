@@ -14,7 +14,8 @@ import { getPostPageData, getPublishedPosts } from "@/lib/content/repository";
 import { buildPostMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-export const dynamic = "force-dynamic";
+// Cached and refreshed every 10 minutes; publishing from /admin revalidates immediately.
+export const revalidate = 600;
 
 export async function generateStaticParams() {
   const posts = await getPublishedPosts();

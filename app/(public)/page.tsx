@@ -2,7 +2,8 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { getHomePageData } from "@/lib/content/repository";
 import { HomepageShell } from "@/features/root-site/homepage-shell";
 
-export const dynamic = "force-dynamic";
+// Cached and refreshed every 10 minutes; publishing from /admin revalidates immediately.
+export const revalidate = 600;
 
 export const metadata = buildMetadata({
   title:
