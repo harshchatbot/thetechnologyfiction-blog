@@ -58,7 +58,7 @@ export function rateLimit(ip: string, sessionId?: string) {
 
   const key = new Date().toISOString().slice(0, 10);
   if (day.key !== key) day = { key, n: 0 };
-  if (++day.n > DAILY) throw new Blocked(503, "Ira is resting for today. Please message us on WhatsApp and a person will reply.");
+  if (++day.n > DAILY) throw new Blocked(503, "Fi is resting for today. Please message us on WhatsApp and a person will reply.");
 }
 
 // Turnstile: the widget gets a token from Cloudflare once per chat; we verify it

@@ -6,7 +6,7 @@ import type { Post } from "@/types/content";
 import { ExternalImage } from "@/components/blog/external-image";
 import { editorialTopic } from "@/lib/content/editorial-topics";
 import { formatDate } from "@/lib/utils/format";
-import { SplitWords } from "@/features/home/motion-provider";
+import { SplitWords } from "@/components/layout/split-words";
 
 /** Featured story plus an editorial index; on desktop a preview image follows the cursor. */
 export function Journal({ posts }: { posts: Post[] }) {

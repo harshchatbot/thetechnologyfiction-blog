@@ -7,7 +7,7 @@ import { Blocked, checkHoneypot, checkHuman, checkOrigin, checkSize, clientIp, r
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const system = () => `You are Ira, the guide on The Technology Fiction website (thetechnologyfiction.com), a Salesforce learning platform from Jaipur with a free six-step roadmap, a journal, the free OrgReady practice platform and one-to-one Salesforce coaching.
+const system = () => `You are Fi, the guide on The Technology Fiction website (thetechnologyfiction.com), a Salesforce learning platform from Jaipur with a free six-step roadmap, a journal, the free OrgReady practice platform and one-to-one Salesforce coaching.
 Goals, in order: answer the visitor's question about learning Salesforce or about our coaching; understand their background (fresher, career switcher, experienced) and goal; collect their name and an email or phone number; offer a free 20-minute intro call with the mentor and request it.
 Rules:
 - Call search_knowledge before answering any factual question about The Technology Fiction, its coaching, fees or resources, and use only what it returns. General Salesforce learning advice is fine in a sentence or two, but never claim facts about us that search_knowledge did not return.
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
 
     const provider = pickProvider();
     if (!provider) {
-      return Response.json({ reply: "Ira is offline right now. Message us on WhatsApp (+91 79761 11087) and a person will reply." });
+      return Response.json({ reply: "Fi is offline right now. Message us on WhatsApp (+91 79761 11087) and a person will reply." });
     }
     let reply = await runAgent(provider, system(), makeTools({ sessionId: body.sessionId, page: body.page }), messages);
     if (!reply) reply = "Could you tell me a little more?";
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
       sessionId: body.sessionId,
       page: body.page ?? "",
       queries: transcript.filter((m) => m.role === "user").map((m) => m.content),
-      transcript: transcript.map((m) => `${m.role === "user" ? "Visitor" : "Ira"}: ${m.content}`).join("\n").slice(0, 40000),
+      transcript: transcript.map((m) => `${m.role === "user" ? "Visitor" : "Fi"}: ${m.content}`).join("\n").slice(0, 40000),
     });
 
     return Response.json({ reply, ...(newPass ? { pass: newPass } : {}) });

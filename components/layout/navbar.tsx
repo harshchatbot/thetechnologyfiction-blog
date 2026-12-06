@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/layout/brand-logo";
-import { openIra } from "@/components/ira/ira-events";
+import { openFi } from "@/components/fi/fi-events";
+import { FiAvatar } from "@/components/fi/fi-avatar";
 
 const links = [
   { href: "/roadmap", label: "Roadmap" },
@@ -40,8 +41,8 @@ export function Navbar() {
           )}
         </nav>
         <div className="nav-cta">
-          <button type="button" className="btn btn--gold btn--sm" onClick={() => openIra()}>
-            <span className="ira-orb ira-orb--xs" aria-hidden="true"><i /></span> Ask Ira
+          <button type="button" className="btn btn--gold btn--sm" onClick={() => openFi()}>
+            <FiAvatar className="fi-av--xs" /> Ask Fi
           </button>
           <button type="button" className="nav-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="ttf-mobile-nav" onClick={() => setOpen((v) => !v)}>
             <span /><span />

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitWords } from "@/features/home/motion-provider";
+import { SplitWords } from "@/components/layout/split-words";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,7 +91,7 @@ export function Practice() {
             <li>Apex and test-class challenges with instant feedback</li>
             <li>No card, no trial, no catch</li>
           </ul>
-          <a className="btn btn--gold" data-reveal href="https://orgready.in" target="_blank" rel="noopener noreferrer">Start practising on OrgReady</a>
+          <a className="btn btn--ink" data-reveal href="https://orgready.in" target="_blank" rel="noopener noreferrer">Start practising on OrgReady</a>
         </div>
         <div className="pr-stage">
           <div ref={editorRef} className="pr-editor" aria-label="Example Apex test class" role="img">

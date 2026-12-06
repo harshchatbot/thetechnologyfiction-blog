@@ -6,7 +6,7 @@ const TOPICS = ["Apex", "Flows", "LWC", "Agentforce", "Data Cloud", "Security", 
 export function Closing() {
   const row = [...TOPICS, ...TOPICS];
   return (
-    <section className="cl" aria-label="Topics and newsletter">
+    <section className="cl theme-charcoal" aria-label="Topics and newsletter">
       <div className="cl-marquee" aria-hidden="true">
         <div className="cl-marquee__track">
           {row.map((t, i) => (

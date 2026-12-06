@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitWords } from "@/features/home/motion-provider";
-import { openIra } from "@/components/ira/ira-events";
+import { SplitWords } from "@/components/layout/split-words";
+import { openFi } from "@/components/fi/fi-events";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,7 +45,7 @@ export function Coaching() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="co" aria-labelledby="co-title">
+    <section ref={sectionRef} className="co theme-charcoal" aria-labelledby="co-title">
       <div className="co-ring" aria-hidden="true" />
       <div className="co-inner">
         <div className="co-head">
@@ -71,18 +71,18 @@ export function Coaching() {
         <ol className="co-list">
           {OPTIONS.map((o, i) => (
             <li key={o.name} data-reveal>
-              <button type="button" className="co-row" onClick={() => openIra(o.ask)}>
+              <button type="button" className="co-row" onClick={() => openFi(o.ask)}>
                 <span className="co-row__n">0{i + 1}</span>
                 <span className="co-row__name">{o.name}<small>{o.tag}</small></span>
                 <span className="co-row__body">{o.body}</span>
-                <span className="co-row__cta">Ask Ira <i aria-hidden="true">↗</i></span>
+                <span className="co-row__cta">Ask Fi <i aria-hidden="true">↗</i></span>
               </button>
             </li>
           ))}
         </ol>
 
         <div className="co-actions" data-reveal>
-          <button type="button" className="btn btn--gold" onClick={() => openIra("I'd like to book a free 20-minute intro call.")}>Book a free intro call</button>
+          <button type="button" className="btn btn--gold" onClick={() => openFi("I'd like to book a free 20-minute intro call.")}>Book a free intro call</button>
           <Link href="/salesforce-coaching" className="btn btn--ghost">See coaching details</Link>
         </div>
       </div>

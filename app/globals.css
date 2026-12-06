@@ -1,23 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 :root {
-  /* "Midnight & Gold": inspired by the TTF logo (indigo disc, white monogram,
-     gold "i"), pushed toward a deeper violet night with an ivory reading paper. */
-  color-scheme: dark;
-  --night:#0a0820; --deep:#120e36; --violet:#6d5dfc; --indigo:#4f46e5; --lilac:#bdb7ff;
-  --gold-hi:#f6c95e; --amber:#e39b2d; --ivory:#f7f2e8; --paper-ink:#16122f; --mint:#5ee6b8;
-  --bg:var(--night); --surface:var(--deep); --text:#f4f2ff; --muted:#aba7d2;
-  --card:rgba(255,255,255,.045); --gold:#f2bf4f; --gold-soft:#f6c95e;
-  --blue:var(--lilac); --line:rgba(189,183,255,.16); --royal:#1a138f;
-  --font-sans:"Inter",system-ui,sans-serif; --font-serif:"Instrument Serif",Georgia,serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  /* "Matte Paper & Charcoal": light, warm, matte surfaces with charcoal bands.
+     Accents come from the TTF logo, softened: muted gold and a deep matte indigo. */
+  color-scheme: light;
+  --paper:#f3f0ea; --stone:#e8e3da; --sand:#dbd4c7; --charcoal:#22252a; --charcoal-2:#2c3036; --graphite:#3b4047;
+  --ink:#1d2025; --indigo:#3d3a8c; --indigo-soft:#6f6bc0; --gold-matte:#b2862f; --gold-light:#d8b064; --sage:#7f9a86;
+  --bg:var(--paper); --surface:#fbfaf7; --text:var(--ink); --muted:#5d6169;
+  --card:rgba(34,37,42,.035); --gold:var(--gold-matte); --gold-soft:#9c7424;
+  --blue:var(--indigo); --line:rgba(34,37,42,.12); --royal:var(--indigo);
+  --font-sans:"Inter Variable","Inter",system-ui,sans-serif; --font-serif:"Instrument Serif",Georgia,serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
-/* Ivory "paper" surface: articles and light sections. */
-.theme-paper{color-scheme:light;--bg:var(--ivory);--surface:#fffdf8;--text:var(--paper-ink);--muted:#5b5677;--card:rgba(22,18,47,.04);--gold:#a8700a;--gold-soft:#94620a;--blue:#4b3fd6;--line:rgba(22,18,47,.12);background:var(--bg);color:var(--text)}
+/* Charcoal band used between light sections. */
+.theme-charcoal{color-scheme:dark;--bg:var(--charcoal);--surface:var(--charcoal-2);--text:#f1eee8;--muted:#b3b0aa;--card:rgba(255,255,255,.04);--gold:var(--gold-light);--gold-soft:var(--gold-light);--blue:#a9a6e6;--line:rgba(241,238,232,.12);background:var(--bg);color:var(--text)}
+.theme-paper{background:var(--bg);color:var(--text)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-weight:400;overflow-x:clip}
-body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+body::after{content:none;position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
 h1,h2,h3,h4{font-family:var(--font-serif);font-weight:400;letter-spacing:-.01em}
 a,button{transition:color .2s,border-color .2s,background-color .2s,transform .25s}
 :focus-visible{outline:2px solid var(--blue);outline-offset:4px}
@@ -66,14 +66,14 @@ a,button{transition:color .2s,border-color .2s,background-color .2s,transform .2
 
 /* Article readability: legacy imported rich text may contain dark inline colors.
    Override those presentation colors within public article content only. */
-.prose-article{color:var(--text);font-size:1rem;line-height:1.85}
+.prose-article{color:var(--text);font-size:clamp(1.05rem,1vw + .8rem,1.15rem);line-height:1.8;max-width:70ch}
 .prose-article :is(p,li,h2,h3,blockquote,blockquote p){color:var(--text)!important}
 .prose-article :is(p,li){line-height:1.85}
 .prose-article :is(h2,h3){color:var(--text)!important}
-.prose-article a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
+.prose-article a{color:var(--indigo);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .prose-article a:hover{color:var(--text)}
 .prose-article :is(figcaption,blockquote footer){color:var(--muted)!important}
-.prose-article pre{color:#f4f4ff;background:#0b0840;border:1px solid var(--line);border-radius:12px}
+.prose-article pre{color:#ece9e2;background:var(--charcoal);border:1px solid var(--line);border-radius:12px;font-size:.9em}
 .prose-article pre code{color:inherit}
 .prose-article :is(img,video){max-width:100%}
 .ttf-page-loader{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);color:var(--text);padding:24px;text-align:center}

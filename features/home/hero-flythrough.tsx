@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { openIra } from "@/components/ira/ira-events";
+import { openFi } from "@/components/fi/fi-events";
+import { FiAvatar } from "@/components/fi/fi-avatar";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -160,7 +161,7 @@ export function HeroFlythrough() {
       if (logoRef.current) {
         const ez = LOGO_Z + cam;
         logoRef.current.style.opacity = String(Math.min(1, 0.35 + p * 1.4));
-        logoRef.current.style.filter = `drop-shadow(0 0 ${30 + p * 90}px rgba(109,93,252,${0.35 + p * 0.4}))`;
+        logoRef.current.style.filter = `drop-shadow(0 ${20 + p * 40}px ${40 + p * 60}px rgba(34,37,42,${0.18 + p * 0.2}))`;
         logoRef.current.dataset.near = ez > -200 ? "1" : "0";
       }
 
@@ -207,7 +208,7 @@ export function HeroFlythrough() {
       const cy = height / 2 + state.rx * 6;
       const fov = Math.max(width, height) * 0.55;
       const streak = speed > 0.006;
-      ctx2d.fillStyle = streak ? "rgba(10,8,32,0.32)" : "rgba(10,8,32,1)";
+      ctx2d.fillStyle = streak ? "rgba(243,240,234,0.34)" : "rgba(243,240,234,1)";
       ctx2d.fillRect(0, 0, width, height);
       for (const s of stars) {
         s.pz = s.z;
@@ -222,8 +223,8 @@ export function HeroFlythrough() {
         const sy = cy + (s.y / s.z) * fov * 0.5;
         if (sx < -50 || sx > width + 50 || sy < -50 || sy > height + 50) continue;
         const alpha = Math.min(1, (1 - s.z) * 1.4);
-        const size = (1 - s.z) * (s.gold ? 2.6 : 1.9);
-        ctx2d.strokeStyle = ctx2d.fillStyle = s.gold ? `rgba(246,201,94,${alpha})` : `rgba(206,202,255,${alpha * 0.85})`;
+        const size = (1 - s.z) * (s.gold ? 2.4 : 1.6);
+        ctx2d.strokeStyle = ctx2d.fillStyle = s.gold ? `rgba(178,134,47,${alpha * 0.9})` : `rgba(34,37,42,${alpha * 0.55})`;
         if (streak) {
           const px = cx + (s.x / s.pz) * fov * 0.5;
           const py = cy + (s.y / s.pz) * fov * 0.5;
@@ -296,7 +297,7 @@ export function HeroFlythrough() {
 
   function ask(event: React.FormEvent) {
     event.preventDefault();
-    openIra(draft.trim() || QUESTIONS[question]);
+    openFi(draft.trim() || QUESTIONS[question]);
     setDraft("");
   }
 
@@ -339,20 +340,20 @@ export function HeroFlythrough() {
             Practical roadmaps, honest interview prep and real project guidance from a Salesforce Tech Lead with 14 years in IT. Built for freshers and career switchers.
           </p>
           <div className="hx-actions hx-fade">
-            <Link href="/roadmap" className="btn btn--gold">Start the free roadmap</Link>
+            <Link href="/roadmap" className="btn btn--ink">Start the free roadmap</Link>
             <Link href="/salesforce-coaching" className="btn btn--ghost">Explore coaching</Link>
           </div>
           <form className="hx-ask hx-fade" onSubmit={ask}>
-            <span className="hx-ask__orb" aria-hidden="true"><i /></span>
-            <label htmlFor="hx-ask-input" className="sr-only">Ask Ira, our Salesforce career guide</label>
+            <FiAvatar className="fi-av--sm" />
+            <label htmlFor="hx-ask-input" className="sr-only">Ask Fi, our Salesforce career guide</label>
             <input
               id="hx-ask-input"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder={`Ask Ira: ${QUESTIONS[question]}`}
+              placeholder={`Ask Fi: ${QUESTIONS[question]}`}
               autoComplete="off"
             />
-            <button type="submit" aria-label="Ask Ira">↗</button>
+            <button type="submit" aria-label="Ask Fi">↗</button>
           </form>
         </div>
 

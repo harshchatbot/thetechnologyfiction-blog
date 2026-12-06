@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitWords } from "@/features/home/motion-provider";
+import { SplitWords } from "@/components/layout/split-words";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,14 +51,14 @@ export function Journey() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="jr theme-paper" aria-labelledby="jr-title">
+    <section ref={sectionRef} className="jr theme-charcoal" aria-labelledby="jr-title">
       <span className="jr-progress" aria-hidden="true"><span ref={barRef} /></span>
       <div ref={trackRef} className="jr-track">
         <div className="jr-intro">
           <p className="ttf-eyebrow">The free roadmap</p>
           <h2 id="jr-title" data-split className="jr-title"><SplitWords text="Six steps. One clear path." /></h2>
           <p className="jr-lead">No 200-hour course, no guesswork. Follow the steps in order, tick them off as you go, and practise every one for free.</p>
-          <Link href="/roadmap" className="btn btn--ink">Open the roadmap</Link>
+          <Link href="/roadmap" className="btn btn--gold">Open the roadmap</Link>
         </div>
         {STEPS.map((step, i) => (
           <article key={step.title} className="jr-panel">

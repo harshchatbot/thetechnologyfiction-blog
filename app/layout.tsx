@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+// Self-hosted fonts (no render-blocking Google Fonts request; latin subset only).
+import "@fontsource-variable/inter/index.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
 import "@/app/globals.css";
 import "@/app/redesign.css";
 import { siteConfig } from "@/lib/content/site-config";

@@ -27,7 +27,7 @@ export function RichContentRenderer({ content }: { content: RichTextNode[] }) {
                 <h2
                   key={index}
                   id={node.id}
-                  className="scroll-mt-28 pt-4 text-2xl font-semibold leading-tight text-ink sm:pt-6 sm:text-3xl"
+                  className="scroll-mt-28 pt-6 text-[1.9rem] font-normal leading-[1.1] text-ink sm:pt-8 sm:text-[2.4rem]"
                   style={{
                     textAlign: node.align || "left",
                     color: node.color || undefined
@@ -41,7 +41,7 @@ export function RichContentRenderer({ content }: { content: RichTextNode[] }) {
               <h3
                 key={index}
                 id={node.id}
-                className="scroll-mt-28 pt-3 text-xl font-semibold leading-tight text-ink sm:pt-4 sm:text-2xl"
+                className="scroll-mt-28 pt-4 text-[1.45rem] font-normal leading-tight text-ink sm:text-[1.8rem]"
                 style={{
                   textAlign: node.align || "left",
                   color: node.color || undefined

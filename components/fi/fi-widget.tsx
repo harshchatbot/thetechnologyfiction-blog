@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { trackEvent } from "@/lib/analytics/gtag";
+import { FiAvatar } from "@/components/fi/fi-avatar";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const STORE = "ttf_ira_chat_v1";
+const STORE = "ttf_fi_chat_v1";
 const GREETING: Msg = {
   role: "assistant",
-  content: "Hi, I'm Ira, the guide at The Technology Fiction. Ask me how to start in Salesforce, which path fits you, or how coaching works.",
+  content: "Hi, I'm Fi, the guide at The Technology Fiction. Ask me how to start in Salesforce, which path fits you, or how coaching works.",
 };
 const CHIPS = ["I'm a fresher", "Switching careers", "How does coaching work?", "Book a free intro call"];
 const WHATSAPP = "https://wa.me/917976111087?text=" + encodeURIComponent("Hi, I have a question about Salesforce coaching.");
@@ -18,7 +19,7 @@ function newSession() {
   return Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join("");
 }
 
-/** Linkify bare /paths and URLs in Ira's replies. */
+/** Linkify bare /paths and URLs in Fi's replies. */
 function Rich({ text }: { text: string }) {
   const parts = text.split(/(https?:\/\/[^\s)]+|(?:^|\s)\/(?:roadmap|blog|salesforce-coaching)\b|orgready\.in)/g);
   return (
@@ -34,7 +35,7 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-export function IraWidget() {
+export function FiWidget() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
@@ -74,7 +75,7 @@ export function IraWidget() {
     setMessages(history);
     setInput("");
     setBusy(true);
-    trackEvent("ira_message", { page: pathname });
+    trackEvent("fi_message", { page: pathname });
     try {
       const res = await fetch("/api/agent", {
         method: "POST",
@@ -102,12 +103,12 @@ export function IraWidget() {
       const message = (event as CustomEvent<{ message?: string }>).detail?.message;
       setOpen(true);
       setNudge(false);
-      trackEvent("ira_open", { page: pathname, with_message: Boolean(message) });
+      trackEvent("fi_open", { page: pathname, with_message: Boolean(message) });
       if (message) void send(message);
       window.setTimeout(() => inputRef.current?.focus(), 250);
     };
-    window.addEventListener("ira:open", onOpen);
-    return () => window.removeEventListener("ira:open", onOpen);
+    window.addEventListener("fi:open", onOpen);
+    return () => window.removeEventListener("fi:open", onOpen);
   }, [send, pathname]);
 
   useEffect(() => {
@@ -120,54 +121,54 @@ export function IraWidget() {
   if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <div className="ira" data-open={open ? "1" : "0"}>
+    <div className="fi" data-open={open ? "1" : "0"}>
       {open && (
-        <section className="ira-panel" role="dialog" aria-label="Chat with Ira" aria-modal="false">
-          <header className="ira-head">
-            <span className="ira-orb" aria-hidden="true"><i /></span>
-            <span className="ira-head__text">
-              <b>Ira</b>
-              <small><span className="ira-dot" /> Salesforce career guide</small>
+        <section className="fi-panel" role="dialog" aria-label="Chat with Fi" aria-modal="false">
+          <header className="fi-head">
+            <FiAvatar className="fi-av--sm" />
+            <span className="fi-head__text">
+              <b>Fi</b>
+              <small><span className="fi-dot" /> Salesforce career guide</small>
             </span>
-            <a className="ira-wa" href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp">WhatsApp</a>
-            <button type="button" className="ira-close" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
+            <a className="fi-wa" href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp">WhatsApp</a>
+            <button type="button" className="fi-close" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </header>
-          <div ref={listRef} className="ira-list" aria-live="polite">
+          <div ref={listRef} className="fi-list" aria-live="polite">
             {messages.map((m, i) => (
-              <p key={i} className={m.role === "user" ? "ira-msg ira-msg--me" : "ira-msg"}>
+              <p key={i} className={m.role === "user" ? "fi-msg fi-msg--me" : "fi-msg"}>
                 <Rich text={m.content} />
               </p>
             ))}
-            {busy && <p className="ira-msg ira-typing" aria-label="Ira is typing"><i /><i /><i /></p>}
+            {busy && <p className="fi-msg fi-typing" aria-label="Fi is typing"><i /><i /><i /></p>}
             {messages.length < 3 && !busy && (
-              <div className="ira-chips">
+              <div className="fi-chips">
                 {CHIPS.map((chip) => (
                   <button key={chip} type="button" onClick={() => send(chip)}>{chip}</button>
                 ))}
               </div>
             )}
           </div>
-          <form className="ira-form" onSubmit={(e) => { e.preventDefault(); void send(input); }}>
-            <label htmlFor="ira-input" className="sr-only">Message Ira</label>
-            <input id="ira-input" ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about Salesforce or coaching..." autoComplete="off" maxLength={1200} />
+          <form className="fi-form" onSubmit={(e) => { e.preventDefault(); void send(input); }}>
+            <label htmlFor="fi-input" className="sr-only">Message Fi</label>
+            <input id="fi-input" ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about Salesforce or coaching..." autoComplete="off" maxLength={1200} />
             <button type="submit" disabled={busy || !input.trim()} aria-label="Send">↗</button>
           </form>
-          <p className="ira-note">Ira is an AI guide. Sharing your contact is optional. Fees are shared on a call, never in chat.</p>
+          <p className="fi-note">Fi is an AI guide. Sharing your contact is optional. Fees are shared on a call, never in chat.</p>
         </section>
       )}
       {!open && nudge && (
-        <button type="button" className="ira-nudge" onClick={() => { setOpen(true); setNudge(false); }}>
-          Not sure where to start? <b>Ask Ira</b>
+        <button type="button" className="fi-nudge" onClick={() => { setOpen(true); setNudge(false); }}>
+          Not sure where to start? <b>Ask Fi</b>
         </button>
       )}
       <button
         type="button"
-        className="ira-launcher"
+        className="fi-launcher"
         onClick={() => { setOpen((v) => !v); setNudge(false); }}
         aria-expanded={open}
-        aria-label={open ? "Close chat with Ira" : "Chat with Ira, our Salesforce career guide"}
+        aria-label={open ? "Close chat with Fi" : "Chat with Fi, our Salesforce career guide"}
       >
-        <span className="ira-orb ira-orb--lg" aria-hidden="true"><i /></span>
+        <FiAvatar className="fi-av--lg" />
       </button>
     </div>
   );

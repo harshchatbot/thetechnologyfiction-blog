@@ -87,8 +87,8 @@ export default async function BlogPage({
       <section className="page-hero">
         <Container>
           <p className="ttf-eyebrow">The journal · Salesforce & beyond</p>
-          <h1 className="mt-5 max-w-4xl text-[clamp(3.2rem,8vw,7.5rem)] leading-[.92] tracking-[-.03em]">Ideas worth <em className="text-[var(--gold-hi)]">building</em> on.</h1>
-          <p className="mt-6 max-w-xl leading-8 text-[#c9c5ea]">Practical Salesforce tutorials, interview preparation, AI and career notes from real projects.</p>
+          <h1 className="mt-5 max-w-4xl text-[clamp(3.2rem,8vw,7.5rem)] leading-[.92] tracking-[-.03em]">Ideas worth <em >building</em> on.</h1>
+          <p className="mt-6 max-w-xl leading-8 hero-sub">Practical Salesforce tutorials, interview preparation, AI and career notes from real projects.</p>
           <div className="mt-10 max-w-3xl"><BlogSearchPanel categories={allCategories} defaultQuery={q || ""} selectedTag={tag || ""} /></div>
         </Container>
       </section>
@@ -103,7 +103,7 @@ export default async function BlogPage({
           ) : (
             <div className="py-16">
               <h3 className="text-4xl">No matching articles yet.</h3>
-              <p className="ttf-muted mt-3">Try a broader term, or ask Ira what to read next.</p>
+              <p className="ttf-muted mt-3">Try a broader term, or ask Fi what to read next.</p>
               <Link href="/blog" className="ttf-button mt-6">Clear filters</Link>
             </div>
           )}

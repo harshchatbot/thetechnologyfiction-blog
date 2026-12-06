@@ -28,7 +28,7 @@ const tool = <S extends z.ZodObject>(t: { name: string; description: string; inp
 
 /** Tools are built per request so every row carries the chat's session id. */
 export function makeTools(ctx: { sessionId: string; page?: string }): ToolDef[] {
-  const meta = { sessionId: ctx.sessionId, page: ctx.page ?? "", source: "ttf-ira-chat" };
+  const meta = { sessionId: ctx.sessionId, page: ctx.page ?? "", source: "ttf-fi-chat" };
 
   const searchKnowledgeTool = tool({
     name: "search_knowledge",

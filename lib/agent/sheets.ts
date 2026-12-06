@@ -17,7 +17,8 @@ export async function toSheet<T = { ok: boolean }>(action: SheetAction, data: Re
     const res = await fetch(url, {
       method: "POST",
       headers: { "content-type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action, secret: process.env.SHEETS_WEBHOOK_SECRET ?? "", ...data }),
+      // site: "ttf" makes the shared Apps Script write to the TTF Leads / TTF Calls / TTF Conversations tabs.
+      body: JSON.stringify({ action, site: "ttf", secret: process.env.SHEETS_WEBHOOK_SECRET ?? "", ...data }),
       redirect: "follow",
       signal: ctrl.signal,
     });
