@@ -51,7 +51,7 @@ export function Journey() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="jr theme-charcoal" aria-labelledby="jr-title">
+    <section ref={sectionRef} className="jr theme-charcoal float float--pinned" aria-labelledby="jr-title">
       <span className="jr-progress" aria-hidden="true"><span ref={barRef} /></span>
       <div ref={trackRef} className="jr-track">
         <div className="jr-intro">

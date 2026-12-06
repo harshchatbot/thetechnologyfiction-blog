@@ -28,7 +28,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="nav" data-scrolled={scrolled || open || pathname !== "/" ? "1" : "0"}>
+    <header className="nav" data-tone={pathname === "/" ? "space" : "paper"} data-scrolled={scrolled || open || pathname !== "/" ? "1" : "0"}>
       <div className="nav-inner">
         <BrandLogo />
         <nav aria-label="Primary navigation" className="nav-links">

@@ -33,7 +33,7 @@ export function Journal({ posts }: { posts: Post[] }) {
   const hovered = hover !== null ? list[hover] : null;
 
   return (
-    <section className="jn theme-paper" aria-labelledby="jn-title">
+    <section className="jn theme-paper float" aria-labelledby="jn-title">
       <div className="jn-inner">
         <div className="jn-head">
           <div>

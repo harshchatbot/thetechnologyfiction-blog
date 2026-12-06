@@ -2,18 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 :root {
-  /* "Matte Paper & Charcoal": light, warm, matte surfaces with charcoal bands.
-     Accents come from the TTF logo, softened: muted gold and a deep matte indigo. */
+  /* "Jaipur Dusk": warm light paper, plum-charcoal bands, Jaipur pink and saffron accents.
+     The homepage floats these surfaces over a galaxy backdrop. */
   color-scheme: light;
-  --paper:#f3f0ea; --stone:#e8e3da; --sand:#dbd4c7; --charcoal:#22252a; --charcoal-2:#2c3036; --graphite:#3b4047;
-  --ink:#1d2025; --indigo:#3d3a8c; --indigo-soft:#6f6bc0; --gold-matte:#b2862f; --gold-light:#d8b064; --sage:#7f9a86;
-  --bg:var(--paper); --surface:#fbfaf7; --text:var(--ink); --muted:#5d6169;
-  --card:rgba(34,37,42,.035); --gold:var(--gold-matte); --gold-soft:#9c7424;
-  --blue:var(--indigo); --line:rgba(34,37,42,.12); --royal:var(--indigo);
+  --paper:#f7f1ea; --stone:#f0e5dc; --sand:#e4d4c8; --charcoal:#221c2b; --charcoal-2:#2d2538; --graphite:#43384f;
+  --ink:#1f1a24; --indigo:#a8365f; --indigo-soft:#f28fa5; --gold-matte:#b57d1a; --gold-light:#f3b848; --sage:#7f9a86;
+  --rose:#f28fa5; --rose-deep:#a8365f; --saffron:#f3b848; --space:#100c22; --plum:#26143a;
+  --bg:var(--paper); --surface:#fdf9f4; --text:var(--ink); --muted:#635a67;
+  --card:rgba(31,26,36,.035); --gold:var(--gold-matte); --gold-soft:#9a6814;
+  --blue:var(--indigo); --line:rgba(31,26,36,.12); --royal:var(--indigo);
   --font-sans:"Inter Variable","Inter",system-ui,sans-serif; --font-serif:"Instrument Serif",Georgia,serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
 /* Charcoal band used between light sections. */
-.theme-charcoal{color-scheme:dark;--bg:var(--charcoal);--surface:var(--charcoal-2);--text:#f1eee8;--muted:#b3b0aa;--card:rgba(255,255,255,.04);--gold:var(--gold-light);--gold-soft:var(--gold-light);--blue:#a9a6e6;--line:rgba(241,238,232,.12);background:var(--bg);color:var(--text)}
+.theme-charcoal{color-scheme:dark;--bg:var(--charcoal);--surface:var(--charcoal-2);--text:#f1eee8;--muted:#b3b0aa;--card:rgba(255,255,255,.04);--gold:var(--gold-light);--gold-soft:var(--gold-light);--blue:#f6b3c3;--line:rgba(241,238,232,.12);background:var(--bg);color:var(--text)}
 .theme-paper{background:var(--bg);color:var(--text)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-weight:400;overflow-x:clip}

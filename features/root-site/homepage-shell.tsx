@@ -1,5 +1,6 @@
 import type { Category, Post } from "@/types/content";
-import { HeroFlythrough } from "@/features/home/hero-flythrough";
+import { Galaxy } from "@/features/home/galaxy";
+import { GalaxyHero } from "@/features/home/galaxy-hero";
 import { Journey } from "@/features/home/journey";
 import { Statement } from "@/features/home/statement";
 import { HomeMotion } from "@/features/home/home-motion";
@@ -12,7 +13,8 @@ export function HomepageShell({ latestPosts }: { latestPosts: Post[]; categories
   return (
     <div className="home">
       <HomeMotion />
-      <HeroFlythrough />
+      <Galaxy />
+      <GalaxyHero />
       <Journey />
       <Statement />
       <Practice />

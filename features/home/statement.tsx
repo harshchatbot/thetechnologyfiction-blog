@@ -40,7 +40,7 @@ export function Statement() {
   }, []);
 
   return (
-    <section ref={ref} className="st" aria-label="Our approach">
+    <section ref={ref} className="st theme-charcoal" aria-label="Our approach">
       <div className="st-pin">
         <span className="st-orb" aria-hidden="true" />
         <p className="ttf-eyebrow">Our approach</p>

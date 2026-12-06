@@ -45,7 +45,7 @@ export function Coaching() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="co theme-charcoal" aria-labelledby="co-title">
+    <section ref={sectionRef} className="co theme-charcoal float" aria-labelledby="co-title">
       <div className="co-ring" aria-hidden="true" />
       <div className="co-inner">
         <div className="co-head">

@@ -77,7 +77,7 @@ export function Practice() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="pr" aria-labelledby="pr-title">
+    <section ref={sectionRef} className="pr float" aria-labelledby="pr-title">
       <div className="pr-glow" aria-hidden="true" />
       <div className="pr-inner">
         <div className="pr-copy">
