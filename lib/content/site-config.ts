@@ -7,14 +7,24 @@ const adsenseClientId =
 const gaMeasurementId =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || defaultGaMeasurementId;
 
+/**
+ * The live site is served on www (the apex domain 308-redirects to it), so every
+ * canonical, sitemap and schema URL must use www. If the env var still names the
+ * apex domain, upgrade it rather than emit canonicals that point at a redirect.
+ */
+export function canonicalSiteUrl() {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.thetechnologyfiction.com").replace(/\/$/, "");
+  return raw.replace(/^https?:\/\/thetechnologyfiction\.com/i, "https://www.thetechnologyfiction.com");
+}
+
 export const siteConfig: SiteSettings = {
   siteName: "The Technology Fiction",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  siteUrl: canonicalSiteUrl(),
   siteDescription:
-    "A modern technology publication exploring Salesforce, AI, career growth, tutorials, and entrepreneurship with an editorial lens.",
-  defaultSeoTitle: "The Technology Fiction | Technology, AI, Salesforce, and Career Growth",
+    "Practical Salesforce tutorials, AI guides, career roadmaps, interview preparation, and hands-on learning for freshers and professionals.",
+  defaultSeoTitle: "The Technology Fiction | Salesforce Tutorials, AI & Career Guides",
   defaultSeoDescription:
-    "Premium editorial content for technologists building modern careers, products, and businesses.",
+    "Learn Salesforce Admin, Apex, LWC, AI and interview skills with practical guides, project ideas and a free career roadmap.",
   adsenseClientId,
   adsenseAutoAdsEnabled:
     process.env.NEXT_PUBLIC_ADSENSE_AUTO_ADS_ENABLED
@@ -29,6 +39,6 @@ export const siteConfig: SiteSettings = {
     articleSidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_SIDEBAR || undefined
   },
   organizationName: "The Technology Fiction",
-  organizationLogo: "/tech_fi_logo_512x512_image.jpeg",
+  organizationLogo: "/brand/ttf-logo-512.png",
   twitterHandle: "@technologyfiction"
 };

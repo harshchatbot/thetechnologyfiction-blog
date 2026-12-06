@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArticleCard } from "@/components/blog/article-card";
 import { BlogSearchPanel } from "@/components/blog/blog-search-panel";
 import { Container } from "@/components/layout/container";
@@ -8,11 +9,20 @@ import { buildMetadata } from "@/lib/seo/metadata";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = buildMetadata({
+const metadata = buildMetadata({
   title: "Blog | The Technology Fiction",
   description:
-    "Explore editorial technology writing across Salesforce, AI, career growth, tutorials, and entrepreneurship."
+    "Explore Salesforce Admin and Developer tutorials, AI guides, interview preparation and career articles.",
+  path: "/blog"
 });
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string; tag?: string }> }): Promise<Metadata> {
+  const { q, tag } = await searchParams;
+  // Search and tag-filter URLs are navigation states, not distinct editorial landing pages.
+  return q?.trim() || tag?.trim()
+    ? { ...metadata, robots: { index: false, follow: true } }
+    : metadata;
+}
 
 function normalizeQuery(value?: string) {
   return (value || "").trim().toLowerCase();
@@ -72,5 +82,33 @@ export default async function BlogPage({
     return haystack.includes(searchQuery);
   });
 
-  return <div className="pb-24"><Container className="py-14 sm:py-20"><p className="ttf-eyebrow">The journal / Salesforce & beyond</p><h1 className="mt-5 text-6xl leading-none sm:text-8xl">Ideas worth building on.</h1><p className="ttf-muted mt-6 max-w-xl leading-8">Practical Salesforce tutorials, interview preparation, AI, and career insights.</p><div className="mt-10"><BlogSearchPanel categories={allCategories} defaultQuery={q||""} selectedTag={tag||""}/></div><div className="mt-12 flex flex-wrap items-baseline justify-between gap-4 border-b pb-5" style={{borderColor:"var(--line)"}}><h2 className="text-4xl sm:text-5xl">{searchQuery?`Results for “${q}”`:"Latest articles"}</h2><span className="ttf-muted text-sm">{filteredPosts.length} articles</span></div>{filteredPosts.length?<div className="mt-9 grid gap-x-12 gap-y-8 md:grid-cols-2">{filteredPosts.map(post=><ArticleCard key={post.id} post={post}/>)}</div>:<div className="py-16"><h3 className="text-4xl">No matching articles yet.</h3><p className="ttf-muted mt-3">Try a broader term or explore all topics.</p><Link href="/blog" className="ttf-button mt-6">Clear filters ↗</Link></div>}</Container></div>;
+  return (
+    <div className="page-paper">
+      <section className="page-hero">
+        <Container>
+          <p className="ttf-eyebrow">The journal · Salesforce & beyond</p>
+          <h1 className="mt-5 max-w-4xl text-[clamp(3.2rem,8vw,7.5rem)] leading-[.92] tracking-[-.03em]">Ideas worth <em >building</em> on.</h1>
+          <p className="mt-6 max-w-xl leading-8 hero-sub">Practical Salesforce tutorials, interview preparation, AI and career notes from real projects.</p>
+          <div className="mt-10 max-w-3xl"><BlogSearchPanel categories={allCategories} defaultQuery={q || ""} selectedTag={tag || ""} /></div>
+        </Container>
+      </section>
+      <div className="theme-paper pb-24">
+        <Container className="pt-14 sm:pt-20">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b pb-5" style={{ borderColor: "var(--line)" }}>
+            <h2 className="text-4xl sm:text-6xl">{searchQuery ? `Results for “${q}”` : "Latest articles"}</h2>
+            <span className="ttf-muted font-[var(--font-mono)] text-xs uppercase tracking-[.16em]">{filteredPosts.length} articles</span>
+          </div>
+          {filteredPosts.length ? (
+            <div className="mt-10 grid gap-x-14 gap-y-10 md:grid-cols-2">{filteredPosts.map((post) => <div key={post.id} data-reveal><ArticleCard post={post} /></div>)}</div>
+          ) : (
+            <div className="py-16">
+              <h3 className="text-4xl">No matching articles yet.</h3>
+              <p className="ttf-muted mt-3">Try a broader term, or ask Fi what to read next.</p>
+              <Link href="/blog" className="ttf-button mt-6">Clear filters</Link>
+            </div>
+          )}
+        </Container>
+      </div>
+    </div>
+  );
 }

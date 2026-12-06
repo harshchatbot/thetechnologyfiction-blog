@@ -9,6 +9,7 @@ const navItems = [
   { href: "/admin/analytics", label: "Analytics" },
   { href: "/admin/posts", label: "Posts" },
   { href: "/admin/comments", label: "Comments" },
+  { href: "/admin/subscribers", label: "Subscribers" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/tags", label: "Tags" },
   { href: "/admin/media", label: "Media" },

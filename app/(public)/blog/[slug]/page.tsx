@@ -10,11 +10,13 @@ import { TableOfContents } from "@/components/blog/table-of-contents";
 import { Container } from "@/components/layout/container";
 import { JsonLd } from "@/components/layout/json-ld";
 import { Card } from "@/components/ui/card";
+import { ArticleCta } from "@/components/blog/article-cta";
 import { getPostPageData, getPublishedPosts } from "@/lib/content/repository";
 import { buildPostMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-export const dynamic = "force-dynamic";
+// Cached and refreshed every 10 minutes; publishing from /admin revalidates immediately.
+export const revalidate = 600;
 
 export async function generateStaticParams() {
   const posts = await getPublishedPosts();
@@ -41,9 +43,9 @@ export default async function BlogPostPage({
   const { post, toc, comments, relatedPosts, previousPost, nextPost } = data;
 
   return (
-    <div className="pb-20">
+    <div className="theme-paper pb-20">
       <ReadingProgress />
-      <Container className="pt-8 sm:pt-10 lg:pt-12">
+      <Container className="pt-10 sm:pt-14 lg:pt-16">
         <JsonLd data={articleJsonLd(post)} />
         <JsonLd
           data={breadcrumbJsonLd([
@@ -61,22 +63,23 @@ export default async function BlogPostPage({
               <TableOfContents items={toc} />
             </div>
             <RichContentRenderer content={post.content} />
+            <ArticleCta topic={post.title} />
             <Card className="overflow-hidden p-4 sm:p-6">
               <SocialShare slug={post.slug} title={post.title} />
             </Card>
             <CommentSection post={post} comments={comments} />
             <div className="grid gap-4 md:grid-cols-2">
               {previousPost ? (
-                <Link href={`/blog/${previousPost.slug}`} className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-accent/30 sm:p-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Previous article</p>
+                <Link href={`/blog/${previousPost.slug}`} className="ttf-card p-4 transition hover:border-accent sm:p-5">
+                  <p className="text-xs uppercase tracking-[0.2em] text-steel">Previous article</p>
                   <p className="mt-3 text-base font-semibold leading-7 text-ink sm:text-lg">{previousPost.title}</p>
                 </Link>
               ) : (
                 <div />
               )}
               {nextPost && (
-                <Link href={`/blog/${nextPost.slug}`} className="rounded-[2rem] border border-slate-200 bg-white/70 p-4 transition hover:border-accent/30 sm:p-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Next article</p>
+                <Link href={`/blog/${nextPost.slug}`} className="ttf-card p-4 transition hover:border-accent sm:p-5">
+                  <p className="text-xs uppercase tracking-[0.2em] text-steel">Next article</p>
                   <p className="mt-3 text-base font-semibold leading-7 text-ink sm:text-lg">{nextPost.title}</p>
                 </Link>
               )}
@@ -84,8 +87,10 @@ export default async function BlogPostPage({
             <RelatedPosts posts={relatedPosts} />
           </div>
 
-          <div className="hidden space-y-6 lg:block">
-            <TableOfContents items={toc} />
+          <div className="hidden lg:block">
+            <div className="sticky top-28 space-y-6">
+              <TableOfContents items={toc} />
+            </div>
           </div>
         </div>
       </Container>

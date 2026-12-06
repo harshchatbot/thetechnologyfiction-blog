@@ -17,7 +17,7 @@ export function buildMetadata({
   image
 }: MetaInput): Metadata {
   const url = absoluteUrl(path);
-  const ogImage = image || siteConfig.organizationLogo;
+  const ogImage = image || "/brand/og-default.jpg";
 
   return {
     title,
@@ -44,11 +44,28 @@ export function buildMetadata({
   };
 }
 
+/**
+ * Posts imported from WordPress can carry a stored canonical pointing at an old
+ * slug on this same site, which now serves a 404. Only honour a stored canonical
+ * when it points to another domain (syndicated content); otherwise self-canonicalise.
+ */
+export function postCanonicalUrl(post: Pick<Post, "slug" | "seo">) {
+  const own = absoluteUrl(`/blog/${post.slug}`);
+  const stored = post.seo.canonicalUrl?.trim();
+  if (!stored) return own;
+  try {
+    const host = new URL(stored).hostname.replace(/^www\./, "");
+    return host === "thetechnologyfiction.com" ? own : stored;
+  } catch {
+    return own;
+  }
+}
+
 export function buildPostMetadata(post: Post): Metadata {
   const title = post.seo.seoTitle || post.title;
   const description = post.seo.seoDescription || post.excerpt;
-  const canonical = post.seo.canonicalUrl || absoluteUrl(`/blog/${post.slug}`);
-  const image = post.seo.ogImage || post.featuredImage?.url;
+  const canonical = postCanonicalUrl(post);
+  const image = post.seo.ogImage || post.featuredImage?.url || "/brand/og-default.jpg";
 
   return {
     title,

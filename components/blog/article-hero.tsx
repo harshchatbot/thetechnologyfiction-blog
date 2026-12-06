@@ -21,7 +21,7 @@ export function ArticleHero({ post }: { post: Post }) {
             </Link>
           ))}
         </div>
-        <h1 className="max-w-4xl text-3xl font-semibold leading-tight text-ink sm:text-4xl lg:text-5xl">
+        <h1 className="max-w-4xl text-[2.4rem] font-normal leading-[1.02] tracking-[-.02em] text-ink sm:text-[3.4rem] lg:text-[4.2rem]">
           {post.title}
         </h1>
         <p className="max-w-3xl text-base leading-7 text-steel sm:text-lg sm:leading-8">
@@ -35,12 +35,13 @@ export function ArticleHero({ post }: { post: Post }) {
         </div>
       </div>
       {post.featuredImage && (
-        <div className="overflow-hidden border border-border p-2 sm:p-4">
-          <div className="flex items-center justify-center ">
+        <div className="overflow-hidden rounded-[20px] bg-[var(--stone)]">
+          <div className="flex items-center justify-center">
             <ExternalImage
               src={post.featuredImage.url}
               alt={post.featuredImage.alt}
               loading="eager"
+              sizes="(max-width: 1024px) 100vw, 1100px"
               className="h-auto max-h-[60vh] w-full  object-contain sm:max-h-[70vh] "
             />
           </div>
