@@ -87,11 +87,26 @@ export default async function HarshNirwanPage() {
       <div className="nx-progress" aria-hidden="true"><span data-nx-progress /></div>
       <div className="nx-spot" data-nx-spot aria-hidden="true" />
       <div className="nx-bg" aria-hidden="true" />
+      <canvas className="nx-warp" data-nx-warp aria-hidden="true" />
+      <div className="nx-grain" aria-hidden="true" />
+      <div className="nx-cursor" data-nx-cursor aria-hidden="true"><i /></div>
 
       {/* HERO ------------------------------------------------------------ */}
       <section className="nx-hero" data-nx-hero>
         <canvas className="nx-sphere" data-nx-sphere aria-hidden="true" />
         <div className="nx-floor" aria-hidden="true"><div /></div>
+        <div className="nx-depth" aria-hidden="true">
+          <span className="nx-neb nx-neb--a" /><span className="nx-neb nx-neb--b" /><span className="nx-neb nx-neb--c" />
+          {[
+            { c: "nx-obj--cube1", k: "cube" }, { c: "nx-obj--cube2", k: "cube" }, { c: "nx-obj--ring1", k: "ring" }, { c: "nx-obj--ring2", k: "ring" }, { c: "nx-obj--oct", k: "oct" }
+          ].map((o) => (
+            <span key={o.c} className={`nx-obj ${o.c}`}>
+              {o.k === "cube" && <span className="nx-cube">{["f", "b", "l", "r", "t", "d"].map((f) => <i key={f} className={`nx-cube__${f}`} />)}</span>}
+              {o.k === "ring" && <span className="nx-torus"><i /><i /><i /></span>}
+              {o.k === "oct" && <span className="nx-oct"><i /><i /><i /><i /></span>}
+            </span>
+          ))}
+        </div>
         <div className="nx-hero__inner">
           <div className="nx-hero__copy">
             <p className="nx-status nx-in" style={{ ["--d" as string]: "0ms" }}>
@@ -171,7 +186,8 @@ export default async function HarshNirwanPage() {
       </div>
 
       {/* WHOAMI (AEO) ------------------------------------------------------- */}
-      <section id="whoami" className="nx-sec">
+      <section id="whoami" className="nx-sec" data-nx-depth>
+        <span className="nx-depthnum" aria-hidden="true">01</span>
         <div className="nx-wrap nx-split">
           <div>
             <Eyebrow n="01">The short answer</Eyebrow>
@@ -205,7 +221,8 @@ export default async function HarshNirwanPage() {
       </section>
 
       {/* STORY ------------------------------------------------------------- */}
-      <section className="nx-sec nx-story">
+      <section className="nx-sec nx-story" data-nx-depth>
+        <span className="nx-depthnum" aria-hidden="true">02</span>
         <div className="nx-wrap">
           <Eyebrow n="02">My story</Eyebrow>
           <blockquote className="nx-quote" data-nx-words>
@@ -221,7 +238,8 @@ export default async function HarshNirwanPage() {
       </section>
 
       {/* WHAT I DO ---------------------------------------------------------- */}
-      <section className="nx-sec">
+      <section className="nx-sec" data-nx-depth>
+        <span className="nx-depthnum" aria-hidden="true">03</span>
         <div className="nx-wrap">
           <Eyebrow n="03">What I do</Eyebrow>
           <h2 className="nx-h2" data-nx-reveal>Architect. Build. <span className="nx-grad">Teach.</span></h2>
@@ -241,7 +259,8 @@ export default async function HarshNirwanPage() {
       </section>
 
       {/* WORK IN PUBLIC ----------------------------------------------------- */}
-      <section className="nx-sec">
+      <section className="nx-sec" data-nx-depth>
+        <span className="nx-depthnum" aria-hidden="true">04</span>
         <div className="nx-wrap">
           <div className="nx-head">
             <div>
@@ -287,7 +306,8 @@ export default async function HarshNirwanPage() {
       </section>
 
       {/* BUILT ---------------------------------------------------------------- */}
-      <section className="nx-sec">
+      <section className="nx-sec" data-nx-depth>
+        <span className="nx-depthnum" aria-hidden="true">05</span>
         <div className="nx-wrap">
           <Eyebrow n="05">Things I&apos;ve built</Eyebrow>
           <h2 className="nx-h2" data-nx-reveal>Small, sharp, <span className="nx-grad">shipped.</span></h2>
@@ -310,7 +330,8 @@ export default async function HarshNirwanPage() {
       </section>
 
       {/* EXPERIENCE + CERTS --------------------------------------------------- */}
-      <section className="nx-sec">
+      <section className="nx-sec" data-nx-depth>
+        <span className="nx-depthnum" aria-hidden="true">06</span>
         <div className="nx-wrap nx-cv">
           <div>
             <Eyebrow n="06">Experience</Eyebrow>
@@ -350,7 +371,8 @@ export default async function HarshNirwanPage() {
       </section>
 
       {/* FAQ ------------------------------------------------------------------ */}
-      <section className="nx-sec">
+      <section className="nx-sec" data-nx-depth>
+        <span className="nx-depthnum" aria-hidden="true">08</span>
         <div className="nx-wrap nx-split">
           <div>
             <Eyebrow n="08">Questions people ask</Eyebrow>

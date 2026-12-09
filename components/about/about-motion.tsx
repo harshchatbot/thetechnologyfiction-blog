@@ -125,8 +125,15 @@ export function AboutMotion() {
     const quote = document.querySelector<HTMLElement>("[data-nx-words]");
     const timeline = document.querySelector<HTMLElement>("[data-nx-timeline]");
     const fill = document.querySelector<HTMLElement>("[data-nx-timeline-fill]");
+    const heroEl = document.querySelector<HTMLElement>("[data-nx-hero]");
+    const depthSecs = Array.from(document.querySelectorAll<HTMLElement>("[data-nx-depth]"));
     let ticking = false;
+    let lastY = window.scrollY;
+    let warpBoost = 0;
     const onScroll = () => {
+      const dy = window.scrollY - lastY;
+      lastY = window.scrollY;
+      warpBoost = Math.min(0.022, warpBoost + Math.abs(dy) * 0.00025);
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
@@ -145,6 +152,27 @@ export function AboutMotion() {
           const p = Math.min(1, Math.max(0, (vh * 0.7 - r.top) / r.height));
           fill.style.setProperty("--fill", p.toFixed(3));
         }
+        // Hero flies away as you scroll
+        if (heroEl) {
+          const hp = Math.min(1, Math.max(0, window.scrollY / (heroEl.offsetHeight * 0.9)));
+          heroEl.style.setProperty("--hp", hp.toFixed(3));
+        }
+        // Sections rise out of depth, then settle flat (readable) once in view
+        depthSecs.forEach((sec) => {
+          const r = sec.getBoundingClientRect();
+          const wrap = sec.querySelector<HTMLElement>(":scope > .nx-wrap");
+          const num = sec.querySelector<HTMLElement>(":scope > .nx-depthnum");
+          if (num) num.style.setProperty("--sp", ((r.top + r.height / 2 - vh / 2) / vh).toFixed(3));
+          if (!wrap) return;
+          const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+          if (p >= 1) {
+            if (wrap.style.transform) { wrap.style.transform = ""; wrap.style.opacity = ""; }
+            return;
+          }
+          const q = 1 - p;
+          wrap.style.transform = `translate3d(0,${(q * 90).toFixed(1)}px,${(q * -380).toFixed(1)}px) rotateX(${(q * 14).toFixed(2)}deg)`;
+          wrap.style.opacity = (0.15 + p * 0.85).toFixed(3);
+        });
       });
     };
     onScroll();
@@ -190,6 +218,77 @@ export function AboutMotion() {
         }) as EventListener);
         on(btn, "pointerleave", () => { btn.style.transform = ""; });
       });
+    }
+
+    // Custom cursor ring (follows with a little lag; grows on links)
+    const cursor = document.querySelector<HTMLElement>("[data-nx-cursor]");
+    if (fine && cursor) {
+      let cx = -100, cy = -100, tx = -100, ty = -100, craf = 0;
+      const loop = () => {
+        cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+        cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+        craf = requestAnimationFrame(loop);
+      };
+      craf = requestAnimationFrame(loop);
+      on(window, "pointermove", ((e: PointerEvent) => {
+        tx = e.clientX; ty = e.clientY;
+        cursor.classList.add("is-on");
+        const t = e.target as HTMLElement | null;
+        cursor.classList.toggle("is-hover", !!t?.closest("a,button,summary,[data-tilt]"));
+      }) as EventListener, { passive: true });
+      on(document, "mouseleave", () => cursor.classList.remove("is-on"));
+      cleanups.push(() => cancelAnimationFrame(craf));
+    }
+
+    // Page-wide 3D starfield: stars fly toward you; scrolling makes it warp
+    const warp = document.querySelector<HTMLCanvasElement>("[data-nx-warp]");
+    const wctx = warp?.getContext("2d");
+    if (warp && wctx) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      let W = 0, H = 0, wraf = 0, vx = 0, vy = 0;
+      const COUNT = window.innerWidth < 700 ? 260 : 560;
+      const colors = ["255,255,255", "56,225,255", "139,92,255", "255,79,216"];
+      const stars = Array.from({ length: COUNT }, () => ({
+        x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random(), pz: 0,
+        c: colors[Math.random() < 0.6 ? 0 : 1 + ((Math.random() * 3) | 0)]
+      }));
+      const size = () => {
+        W = window.innerWidth; H = window.innerHeight;
+        warp.width = W * dpr; warp.height = H * dpr;
+        wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      const frame = () => {
+        warpBoost *= 0.93;
+        const speed = 0.0016 + warpBoost;
+        wctx.clearRect(0, 0, W, H);
+        const f = Math.max(W, H) * 0.5;
+        const ox = W / 2 + vx * 60, oy = H / 2 + vy * 40;
+        for (const s of stars) {
+          s.pz = s.z;
+          s.z -= speed;
+          if (s.z <= 0.02) { s.x = (Math.random() - 0.5) * 2; s.y = (Math.random() - 0.5) * 2; s.z = 1; s.pz = 1; }
+          const sx = ox + (s.x / s.z) * f * 0.5, sy = oy + (s.y / s.z) * f * 0.5;
+          if (sx < -50 || sx > W + 50 || sy < -50 || sy > H + 50) { s.z = 0; continue; }
+          const px = ox + (s.x / s.pz) * f * 0.5, py = oy + (s.y / s.pz) * f * 0.5;
+          const a = Math.min(1, (1 - s.z) * 1.3);
+          const w = Math.max(0.4, (1 - s.z) * 2.2);
+          wctx.strokeStyle = `rgba(${s.c},${a * 0.6})`;
+          wctx.lineWidth = w;
+          wctx.beginPath(); wctx.moveTo(px, py); wctx.lineTo(sx + 0.1, sy + 0.1); wctx.stroke();
+        }
+        wraf = requestAnimationFrame(frame);
+      };
+      size();
+      wraf = requestAnimationFrame(frame);
+      on(window, "resize", size);
+      if (fine) {
+        on(window, "pointermove", ((e: PointerEvent) => {
+          vx = e.clientX / window.innerWidth - 0.5; vy = e.clientY / window.innerHeight - 0.5;
+        }) as EventListener, { passive: true });
+      }
+      const vis = () => { cancelAnimationFrame(wraf); if (!document.hidden) wraf = requestAnimationFrame(frame); };
+      on(document, "visibilitychange", vis);
+      cleanups.push(() => cancelAnimationFrame(wraf));
     }
 
     // 3D data sphere (fibonacci points, rotating, tilted by the cursor)
