@@ -27,13 +27,12 @@ export const profile = {
     linkedinActivity: "https://www.linkedin.com/in/harsh-veer-nirwan-56a72384/recent-activity/all/",
     trailblazer: process.env.NEXT_PUBLIC_TRAILBLAZER_URL || "",
     github: "https://github.com/harshchatbot",
-    techfiLabs: "https://www.techfilabs.com",
     orgready: "https://orgready.in",
     fieldlens: "https://chromewebstore.google.com/detail/nllmdajkbbgnkpokfcjoabhakebfoljk"
   },
   /** One-paragraph direct answer. Written for people, search snippets and AI answers alike. */
   summary:
-    "Harsh Nirwan (Harsh Veer Nirwan) is a Salesforce Architect and engineering leader from Jaipur, India, with 14+ years building enterprise platforms across healthcare and life sciences, banking, aviation and telecom. He is a Project Lead at Persistent Systems, where he leads architecture and delivery of a business-critical Salesforce platform for a US life sciences organisation in an FDA-regulated environment. He founded The Technology Fiction, a free Salesforce learning platform, runs TechFi Labs, built FieldLens and OrgReady, and writes the twice-weekly Salesforce Simplified series on LinkedIn.",
+    "Harsh Nirwan (Harsh Veer Nirwan) is a Salesforce Architect and engineering leader from Jaipur, India, with 14+ years building enterprise platforms across healthcare and life sciences, banking, aviation and telecom. He is a Project Lead at Persistent Systems, where he leads architecture and delivery of a business-critical Salesforce platform for a US life sciences organisation in an FDA-regulated environment. Outside work he built FieldLens and OrgReady, writes practical Salesforce guides on The Technology Fiction, and publishes the twice-weekly Salesforce Simplified series on LinkedIn.",
   industries: ["Healthcare & Life Sciences", "Banking", "Aviation", "Telecom"],
   knowsAbout: [
     "Salesforce architecture",
@@ -53,7 +52,7 @@ export const profile = {
     "GxP computer system validation",
     "ALCOA+ data integrity",
     "CI/CD with Gearset",
-    "Salesforce career coaching"
+    "Salesforce mentoring"
   ],
   marquee: [
     "Apex",
@@ -87,7 +86,7 @@ export const profile = {
       tag: "Teach",
       title: "Salesforce, simplified",
       body:
-        "Practical posts and visual explainers twice a week, a free career roadmap, and mentoring for freshers and career switchers."
+        "Practical posts and visual explainers twice a week, plus guides for freshers and career switchers."
     }
   ],
   story: {
@@ -95,34 +94,34 @@ export const profile = {
     paragraphs: [
       "After six years as a Java developer I made the switch to Salesforce, and for a while nobody would hire me. I doubled down on the platform: flows, security, data models and architecture, building mini-projects in a developer org until the experience was real.",
       "That background became my edge. Before long I was leading a Salesforce team building a maps-based solution for a US client, and today I lead architecture for a regulated life sciences platform.",
-      "Along the way I started helping freshers and career switchers climb the same ladder. The Technology Fiction exists so nobody has to lose the time I lost working out the right way in."
+      "Along the way I started helping freshers and career switchers climb the same ladder. That is why I write here: so nobody has to lose the time I lost working out the right way in."
     ],
     signoff: "Your past doesn't define your ceiling."
   },
   projects: [
     {
-      name: "The Technology Fiction",
-      kind: "Learning platform · Founder",
-      body: "Free Salesforce tutorials, a six-step career roadmap and mentorship.",
-      href: "/"
-    },
-    {
-      name: "TechFi Labs",
-      kind: "Studio · Founder",
-      body: "Salesforce delivery and short AI agent projects for growing teams.",
-      href: "https://www.techfilabs.com"
-    },
-    {
       name: "FieldLens",
-      kind: "Chrome extension",
+      kind: "Chrome extension · Side project",
       body: "See where a Salesforce field is used across Flows, Apex, LWC and layouts before you change it.",
       href: "https://chromewebstore.google.com/detail/nllmdajkbbgnkpokfcjoabhakebfoljk"
     },
     {
       name: "OrgReady",
-      kind: "Practice platform",
-      body: "Hands-on Salesforce scenarios to practise on, free.",
+      kind: "Practice platform · Side project",
+      body: "Hands-on Salesforce scenarios to practise on, free. Python, FastAPI, Next.js and PostgreSQL.",
       href: "https://orgready.in"
+    },
+    {
+      name: "Salesforce Simplified",
+      kind: "LinkedIn series · Twice a week",
+      body: "Architecture, integrations and security explained with visual stories.",
+      href: "https://www.linkedin.com/in/harsh-veer-nirwan-56a72384/recent-activity/all/"
+    },
+    {
+      name: "The Journal",
+      kind: "Writing · The Technology Fiction",
+      body: "Practical Salesforce, AI and career guides for freshers and switchers.",
+      href: "/blog"
     }
   ],
   infographics: [
@@ -194,7 +193,7 @@ export const profile = {
   faq: [
     {
       q: "Who is Harsh Nirwan?",
-      a: "Harsh Nirwan (Harsh Veer Nirwan, full name Harshveer Singh Nirwan) is a Salesforce Architect and engineering leader based in Jaipur, India, with 14+ years in enterprise software. He is a Project Lead at Persistent Systems and founded The Technology Fiction and TechFi Labs."
+      a: "Harsh Nirwan (Harsh Veer Nirwan, full name Harshveer Singh Nirwan) is a Salesforce Architect and engineering leader based in Jaipur, India, with 14+ years in enterprise software. He is a Project Lead at Persistent Systems and writes about Salesforce on The Technology Fiction and LinkedIn."
     },
     {
       q: "What does Harsh Nirwan specialise in?",
@@ -205,18 +204,18 @@ export const profile = {
       a: "He holds 9 certifications, including Salesforce Certified Experience Cloud Consultant, AI Specialist and AI Associate."
     },
     {
-      q: "Does Harsh Nirwan offer Salesforce mentorship?",
-      a: "Yes. Through The Technology Fiction he offers roadmap calls, a job-ready programme and senior-career guidance, with a focus on freshers and career switchers. There are no placement guarantees."
+      q: "Where can I learn from Harsh Nirwan?",
+      a: "Through his articles on The Technology Fiction, the free Salesforce career roadmap, and the Salesforce Simplified series on LinkedIn. He especially likes helping freshers and career switchers."
     },
     {
       q: "How can I contact Harsh Nirwan?",
-      a: "Connect on LinkedIn, ask Fi on this site, email hello@thetechnologyfiction.com, or message on WhatsApp. For project work, reach out through TechFi Labs."
+      a: "The best way is LinkedIn. You can also ask Fi on this site or email hello@thetechnologyfiction.com."
     }
   ]
 };
 
 export function profileSameAs() {
   return Object.entries(profile.links)
-    .filter(([key, url]) => url && !["orgready", "fieldlens", "linkedinActivity"].includes(key))
+    .filter(([key, url]) => url && !["orgready", "fieldlens", "linkedinActivity", "whatsapp"].includes(key))
     .map(([, url]) => url);
 }

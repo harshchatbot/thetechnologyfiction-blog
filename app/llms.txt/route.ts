@@ -9,7 +9,7 @@ export function GET() {
   const links = Object.values(profile.links).filter(Boolean).map((u) => `- ${u}`).join("\n");
   const body = `# ${siteConfig.siteName}
 
-> ${siteConfig.siteDescription} Founded and written by ${profile.name} (${profile.fullName}), a ${profile.jobTitle} from ${profile.location.city}, India.
+> ${siteConfig.siteDescription} Many articles are written by ${profile.name} (${profile.fullName}), a ${profile.jobTitle} from ${profile.location.city}, India.
 
 ## About the author
 - [${profile.name}, ${profile.jobTitle}](${absoluteUrl(profile.slug)}): ${profile.summary}

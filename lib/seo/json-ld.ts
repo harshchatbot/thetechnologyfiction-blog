@@ -14,8 +14,7 @@ export function organizationJsonLd() {
     "@id": ORG_ID(),
     name: siteConfig.organizationName,
     url: siteConfig.siteUrl,
-    logo: absoluteUrl(siteConfig.organizationLogo || "/"),
-    founder: { "@type": "Person", "@id": PERSON_ID(), name: profile.name, url: absoluteUrl(profile.slug) }
+    logo: absoluteUrl(siteConfig.organizationLogo || "/")
   };
 }
 
@@ -135,11 +134,7 @@ export function personJsonLd() {
     },
     nationality: { "@type": "Country", name: "India" },
     knowsAbout: profile.knowsAbout,
-    worksFor: [
-      { "@type": "Organization", name: profile.currentRole.org, url: profile.currentRole.url },
-      { "@type": "Organization", "@id": ORG_ID(), name: siteConfig.organizationName, url: siteConfig.siteUrl },
-      { "@type": "Organization", name: "TechFi Labs", url: profile.links.techfiLabs }
-    ],
+    worksFor: { "@type": "Organization", name: profile.currentRole.org, url: profile.currentRole.url },
     hasCredential: profile.certifications.length
       ? profile.certifications.map((c) => ({
           "@type": "EducationalOccupationalCredential",
