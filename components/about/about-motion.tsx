@@ -245,7 +245,7 @@ export function AboutMotion() {
     const wctx = warp?.getContext("2d");
     if (warp && wctx) {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      let W = 0, H = 0, wraf = 0, vx = 0, vy = 0;
+      let W = 0, H = 0, wraf = 0, vx = 0, vy = 0, svx = 0, svy = 0, camZ = window.scrollY * 0.008, drift = 0;
       const COUNT = window.innerWidth < 700 ? 260 : 560;
       const colors = ["255,255,255", "56,225,255", "139,92,255", "255,79,216"];
       const stars = Array.from({ length: COUNT }, () => ({
@@ -257,12 +257,62 @@ export function AboutMotion() {
         warp.width = W * dpr; warp.height = H * dpr;
         wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
+      // 3D grid tunnel: floor, walls and ceiling receding to a vanishing point.
+      // Scrolling moves the camera forward through it; the cursor sways the view.
+      const drawTunnel = () => {
+        const wide = W > H;
+        const F = Math.min(W, H) * (wide ? 0.95 : 1.25);
+        const cx = W / 2 - svx * 90, cy = H * 0.5 - svy * 60;
+        const BW = wide ? 7 : 3.4, BH = 3.2, NEAR = 0.7, FAR = 48, STEP = 2.4;
+        const P = (x: number, y: number, z: number) => [cx + (x * F) / z, cy + (y * F) / z];
+        const fade = (z: number) => Math.pow(Math.max(0, 1 - z / FAR), 1.7);
+        // horizon glow
+        const g = wctx.createRadialGradient(cx, cy, 0, cx, cy, F * 0.55);
+        g.addColorStop(0, "rgba(139,92,255,.22)"); g.addColorStop(0.45, "rgba(56,225,255,.06)"); g.addColorStop(1, "rgba(0,0,0,0)");
+        wctx.fillStyle = g; wctx.fillRect(0, 0, W, H);
+        const line = (a: number[], b: number[], style: string | CanvasGradient, w: number) => {
+          wctx.strokeStyle = style; wctx.lineWidth = w;
+          wctx.beginPath(); wctx.moveTo(a[0], a[1]); wctx.lineTo(b[0], b[1]); wctx.stroke();
+        };
+        const SEG = [NEAR, 1.2, 2, 3.2, 5, 8, 12, 18, 27, 38, FAR];
+        const lengthwise = (x0: number, y0: number, rgb: string, alpha: number) => {
+          for (let i = 0; i < SEG.length - 1; i++) {
+            const k = fade(SEG[i]);
+            if (k < 0.02) break;
+            line(P(x0, y0, SEG[i]), P(x0, y0, SEG[i + 1]), `rgba(${rgb},${alpha * k})`, 0.6 + k * 0.9);
+          }
+        };
+        // lengthwise lines: floor, ceiling, walls
+        for (let x = -BW; x <= BW + 0.01; x += 1) lengthwise(x, BH, "56,225,255", 0.55);
+        for (let x = -BW; x <= BW + 0.01; x += 2) lengthwise(x, -BH, "139,92,255", 0.22);
+        for (let y = -BH + 0.8; y < BH; y += 1.6) { lengthwise(-BW, y, "139,92,255", 0.28); lengthwise(BW, y, "139,92,255", 0.28); }
+        // cross rings that move toward you
+        const first = STEP - (camZ % STEP);
+        for (let z = first; z < FAR; z += STEP) {
+          if (z < NEAR) continue;
+          const k = fade(z);
+          if (k < 0.01) continue;
+          const w = 0.8 + k * 1.4;
+          line(P(-BW, BH, z), P(BW, BH, z), `rgba(56,225,255,${0.5 * k})`, w);
+          line(P(-BW, -BH, z), P(BW, -BH, z), `rgba(139,92,255,${0.2 * k})`, w * 0.8);
+          line(P(-BW, -BH, z), P(-BW, BH, z), `rgba(139,92,255,${0.26 * k})`, w * 0.8);
+          line(P(BW, -BH, z), P(BW, BH, z), `rgba(139,92,255,${0.26 * k})`, w * 0.8);
+        }
+        // glow where the floor meets the walls, near you
+        const glow = wctx.createLinearGradient(0, H, 0, H * 0.55);
+        glow.addColorStop(0, "rgba(56,225,255,.08)"); glow.addColorStop(1, "rgba(56,225,255,0)");
+        wctx.fillStyle = glow; wctx.fillRect(0, H * 0.55, W, H * 0.45);
+      };
       const frame = () => {
         warpBoost *= 0.93;
         const speed = 0.0016 + warpBoost;
         wctx.clearRect(0, 0, W, H);
+        drift += 0.006 + warpBoost * 0.8;
+        camZ += (window.scrollY * 0.008 + drift - camZ) * 0.12;
+        svx += (vx - svx) * 0.05; svy += (vy - svy) * 0.05;
+        drawTunnel();
         const f = Math.max(W, H) * 0.5;
-        const ox = W / 2 + vx * 60, oy = H / 2 + vy * 40;
+        const ox = W / 2 - svx * 90, oy = H * 0.5 - svy * 60;
         for (const s of stars) {
           s.pz = s.z;
           s.z -= speed;

@@ -94,7 +94,6 @@ export default async function HarshNirwanPage() {
       {/* HERO ------------------------------------------------------------ */}
       <section className="nx-hero" data-nx-hero>
         <canvas className="nx-sphere" data-nx-sphere aria-hidden="true" />
-        <div className="nx-floor" aria-hidden="true"><div /></div>
         <div className="nx-depth" aria-hidden="true">
           <span className="nx-neb nx-neb--a" /><span className="nx-neb nx-neb--b" /><span className="nx-neb nx-neb--c" />
           {[
@@ -391,7 +390,6 @@ export default async function HarshNirwanPage() {
 
       {/* CTA ------------------------------------------------------------------- */}
       <section className="nx-cta">
-        <div className="nx-floor nx-floor--cta" aria-hidden="true"><div /></div>
         <div className="nx-wrap">
           <Eyebrow n="09">Say hello</Eyebrow>
           <h2 className="nx-cta__title" data-nx-reveal>Let&apos;s <span className="nx-grad">connect.</span></h2>

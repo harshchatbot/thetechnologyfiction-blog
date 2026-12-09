@@ -22,8 +22,6 @@
 /* Page-wide layers */
 .nx-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    linear-gradient(var(--nx-line) 1px,transparent 1px) 0 0/64px 64px,
-    linear-gradient(90deg,var(--nx-line) 1px,transparent 1px) 0 0/64px 64px,
     radial-gradient(60% 50% at 80% 10%,rgba(139,92,255,.16),transparent 70%),
     radial-gradient(50% 40% at 10% 90%,rgba(56,225,255,.10),transparent 70%),var(--nx-bg);
   -webkit-mask-image:radial-gradient(120% 80% at 50% 30%,#000 30%,rgba(0,0,0,.35) 100%);mask-image:radial-gradient(120% 80% at 50% 30%,#000 30%,rgba(0,0,0,.35) 100%)}
