@@ -9,18 +9,22 @@ export const profile = {
   slug: "/harsh-nirwan",
   name: "Harsh Nirwan",
   fullName: "Harshveer Singh Nirwan",
-  alternateNames: ["Harshveer Singh Nirwan", "Harsh Veer Singh Nirwan", "Harsh Nirwan Salesforce"],
+  alternateNames: ["Harsh Veer Nirwan", "Harshveer Singh Nirwan", "Harsh Veer Singh Nirwan", "Harshveer Nirwan"],
   jobTitle: "Salesforce Architect",
-  headline: "Salesforce Architect · Data Architecture · AI agents",
+  currentRole: { title: "Project Lead", org: "Persistent Systems", url: "https://www.persistent.com" },
+  headline: "Salesforce Architect · Engineering Leader · AI",
   tagline: "I design how Salesforce data moves, and teach people to do the same.",
   location: { city: "Jaipur", region: "Rajasthan", country: "India" },
   image: "/about/harshveer-singh-nirwan.jpg",
   yearsInIt: 14,
+  linkedinFollowers: 2200,
+  simplifiedEditions: 36,
   email: "hello@thetechnologyfiction.com",
   whatsapp: "https://wa.me/917976111087",
   /** Profiles that prove identity to search and AI engines (schema sameAs + rel="me"). */
   links: {
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/harsh-veer-nirwan-56a72384/",
+    linkedinActivity: "https://www.linkedin.com/in/harsh-veer-nirwan-56a72384/recent-activity/all/",
     trailblazer: process.env.NEXT_PUBLIC_TRAILBLAZER_URL || "",
     github: "https://github.com/harshchatbot",
     techfiLabs: "https://www.techfilabs.com",
@@ -29,54 +33,72 @@ export const profile = {
   },
   /** One-paragraph direct answer. Written for people, search snippets and AI answers alike. */
   summary:
-    "Harsh Nirwan (Harshveer Singh Nirwan) is a Salesforce Architect from Jaipur, India, with 14 years in IT. He designs Salesforce data models, integrations and AI agent solutions, founded The Technology Fiction, a free Salesforce learning platform, and runs TechFi Labs, a studio that ships Salesforce and AI agent projects. He also builds FieldLens, a Chrome extension for Salesforce field impact analysis, and OrgReady, a free Salesforce practice platform.",
+    "Harsh Nirwan (Harsh Veer Nirwan) is a Salesforce Architect and engineering leader from Jaipur, India, with 14+ years building enterprise platforms across healthcare and life sciences, banking, aviation and telecom. He is a Project Lead at Persistent Systems, where he leads architecture and delivery of a business-critical Salesforce platform for a US life sciences organisation in an FDA-regulated environment. He founded The Technology Fiction, a free Salesforce learning platform, runs TechFi Labs, built FieldLens and OrgReady, and writes the twice-weekly Salesforce Simplified series on LinkedIn.",
+  industries: ["Healthcare & Life Sciences", "Banking", "Aviation", "Telecom"],
   knowsAbout: [
     "Salesforce architecture",
+    "Enterprise solution architecture",
     "Data architecture",
-    "Salesforce data modelling",
     "Salesforce integration",
     "Apex",
     "Lightning Web Components",
-    "Salesforce Flow",
+    "Experience Cloud",
+    "Platform Events",
     "Agentforce",
-    "Data Cloud",
     "AI agents",
-    "Large data volumes",
-    "Concurrency and record locking",
+    "Python",
+    "FastAPI",
+    "Next.js",
+    "PostgreSQL",
+    "GxP computer system validation",
+    "ALCOA+ data integrity",
+    "CI/CD with Gearset",
     "Salesforce career coaching"
   ],
   marquee: [
-    "Data modelling",
-    "Integration patterns",
-    "Agentforce",
-    "Apex at scale",
-    "Data Cloud",
-    "Large data volumes",
-    "Record locking",
+    "Apex",
     "LWC",
-    "AI agents",
-    "Org health"
+    "Experience Cloud",
+    "Platform Events",
+    "Agentforce",
+    "Python · FastAPI",
+    "Next.js",
+    "PostgreSQL",
+    "GxP · IQ/OQ/PQ",
+    "ALCOA+",
+    "Gearset CI/CD",
+    "REST · SOAP"
   ],
+  orbit: ["Apex", "Experience Cloud", "Integration", "Agentforce", "Python", "LWC"],
   pillars: [
     {
       tag: "Architect",
-      title: "Data that holds up",
+      title: "Platforms that pass audits",
       body:
-        "Data models, sharing, integration patterns and the boring-but-vital decisions (locking, async lanes, large data volumes) that keep an org fast and correct at scale."
+        "Data models, integrations and audit trails for regulated work: GxP, IQ/OQ/PQ validation and ALCOA+ data integrity, from system design through go-live and hypercare."
     },
     {
       tag: "Build",
-      title: "Tools and agents",
+      title: "Idea to production",
       body:
-        "FieldLens for field impact analysis, OrgReady for practice, and Fi, the AI agent on this site. Small, sharp products built end to end."
+        "FieldLens and OrgReady, taken from idea and architecture to full-stack products with Python, FastAPI, React, Next.js, PostgreSQL, AWS, Docker and n8n."
     },
     {
       tag: "Teach",
-      title: "Salesforce in plain English",
+      title: "Salesforce, simplified",
       body:
-        "Tutorials, a free career roadmap and visual explainers on LinkedIn that turn architecture topics into stories people remember."
+        "Practical posts and visual explainers twice a week, a free career roadmap, and mentoring for freshers and career switchers."
     }
   ],
+  story: {
+    quote: "Too experienced to be hired as a fresher, and too new in Salesforce to be trusted with a lead role.",
+    paragraphs: [
+      "After six years as a Java developer I made the switch to Salesforce, and for a while nobody would hire me. I doubled down on the platform: flows, security, data models and architecture, building mini-projects in a developer org until the experience was real.",
+      "That background became my edge. Before long I was leading a Salesforce team building a maps-based solution for a US client, and today I lead architecture for a regulated life sciences platform.",
+      "Along the way I started helping freshers and career switchers climb the same ladder. The Technology Fiction exists so nobody has to lose the time I lost working out the right way in."
+    ],
+    signoff: "Your past doesn't define your ceiling."
+  },
   projects: [
     {
       name: "The Technology Fiction",
@@ -120,32 +142,81 @@ export const profile = {
       alt: "Infographic: patterns for avoiding UNABLE_TO_LOCK_ROW and deadlocks in bulk Salesforce jobs"
     }
   ],
-  /** Fill from LinkedIn: { role, org, period, body }. Hidden while empty. */
-  experience: [] as Array<{ role: string; org: string; period: string; body?: string }>,
-  /** Fill from Trailblazer: { name, year? }. Hidden while empty. */
-  certifications: [] as Array<{ name: string; year?: string }>,
+  /** Client names are deliberately left out; work is described by industry. */
+  experience: [
+    {
+      role: "Project Lead",
+      org: "Persistent Systems",
+      period: "Jul 2026 – Present",
+      body:
+        "Leads architecture and engineering delivery for a business-critical Salesforce platform for a US life sciences organisation: clinical-trial contact centre, state-transition data models, a geospatial site-referral engine in Apex, audit trails to ALCOA+ standards, and IQ/OQ/PQ validation for FDA audit readiness."
+    },
+    {
+      role: "Senior Engineering Lead",
+      org: "Persistent Systems",
+      period: "Mar 2023 – Jul 2026",
+      body:
+        "Led Salesforce implementations across Sales, Service and Experience Cloud, including a metadata-driven healthcare compliance platform with an Experience Cloud portal for external stakeholders. Built a reusable Apex framework and mentored developers to certification."
+    },
+    {
+      role: "Senior Software Engineer",
+      org: "Bacancy Technology",
+      period: "Jan 2022 – Mar 2023",
+      body:
+        "Built a Salesforce managed package for a US mortgage lending platform (Nuxt.js front end, Java middleware): loan workflows, Apex triggers and batch jobs, Flows and REST integrations."
+    },
+    {
+      role: "Technology Consultant",
+      org: "Wipro",
+      period: "Mar 2017 – Jan 2022",
+      body:
+        "Led banking process automation for a large bank's international operations: customer due diligence, personal-loan automation and account opening rolled out across Singapore, Hong Kong, Bahrain and Sri Lanka. Project manager and IT team lead."
+    },
+    {
+      role: "Associate, DevOps IMS",
+      org: "NIIT Technologies",
+      period: "Feb 2015 – Mar 2017",
+      body: "Implemented an airport management ERP and operations control centre across 10+ international airports in India."
+    },
+    {
+      role: "Java Developer",
+      org: "iNexus Technologies",
+      period: "Apr 2014 – Feb 2015",
+      body: "Backend services with Java, JSP, Servlets and SQL."
+    }
+  ] as Array<{ role: string; org: string; period: string; body?: string }>,
+  certificationsTotal: 9,
+  certifications: [
+    { name: "Salesforce Certified Experience Cloud Consultant", year: "2026" },
+    { name: "Salesforce Certified AI Specialist", year: "2024" },
+    { name: "Salesforce Certified AI Associate" }
+  ] as Array<{ name: string; year?: string }>,
   faq: [
     {
       q: "Who is Harsh Nirwan?",
-      a: "Harsh Nirwan (full name Harshveer Singh Nirwan) is a Salesforce Architect based in Jaipur, India, with 14 years in IT. He founded The Technology Fiction and TechFi Labs."
+      a: "Harsh Nirwan (Harsh Veer Nirwan, full name Harshveer Singh Nirwan) is a Salesforce Architect and engineering leader based in Jaipur, India, with 14+ years in enterprise software. He is a Project Lead at Persistent Systems and founded The Technology Fiction and TechFi Labs."
     },
     {
       q: "What does Harsh Nirwan specialise in?",
-      a: "Salesforce architecture with a data focus: data modelling, integrations, async processing, record locking and large data volumes, plus AI agents built on Salesforce and LLMs."
+      a: "Salesforce architecture for regulated industries (healthcare, life sciences, banking): data modelling, integrations, Experience Cloud, audit trails, GxP validation and ALCOA+ data integrity, plus full-stack builds with Python, FastAPI and Next.js and AI agents."
+    },
+    {
+      q: "Which Salesforce certifications does Harsh Nirwan hold?",
+      a: "He holds 9 certifications, including Salesforce Certified Experience Cloud Consultant, AI Specialist and AI Associate."
     },
     {
       q: "Does Harsh Nirwan offer Salesforce mentorship?",
-      a: "Yes. Through The Technology Fiction he offers roadmap calls, a job-ready programme and senior-career guidance. There are no placement guarantees."
+      a: "Yes. Through The Technology Fiction he offers roadmap calls, a job-ready programme and senior-career guidance, with a focus on freshers and career switchers. There are no placement guarantees."
     },
     {
       q: "How can I contact Harsh Nirwan?",
-      a: "Ask Fi on this site, email hello@thetechnologyfiction.com, or message on WhatsApp. For project work, reach out through TechFi Labs."
+      a: "Connect on LinkedIn, ask Fi on this site, email hello@thetechnologyfiction.com, or message on WhatsApp. For project work, reach out through TechFi Labs."
     }
   ]
 };
 
 export function profileSameAs() {
   return Object.entries(profile.links)
-    .filter(([key, url]) => url && !["orgready", "fieldlens"].includes(key))
+    .filter(([key, url]) => url && !["orgready", "fieldlens", "linkedinActivity"].includes(key))
     .map(([, url]) => url);
 }

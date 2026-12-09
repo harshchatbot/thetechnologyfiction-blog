@@ -182,3 +182,24 @@
   .me-ring__spin,.me-chip b,.me-portrait,.me-marquee__track,.me-hero__glow,.me-name em,.me-dot{animation:none!important}
   .me-fan__card{transition:none}
 }
+
+/* Story */
+.me-story{background:var(--paper);padding-top:clamp(4rem,8vw,7rem)}
+.me-quote{position:relative;max-width:68rem;margin:1.4rem 0 0;font-family:var(--font-serif);font-size:clamp(2.4rem,5.4vw,5.2rem);line-height:1.02;letter-spacing:-.025em;color:var(--ink)}
+.me-quote__mark{position:absolute;left:-.08em;top:-.42em;font-size:2.6em;line-height:1;color:var(--rose);opacity:.35;pointer-events:none}
+.me-story__body{display:grid;gap:1.4rem;max-width:68rem;margin-top:3rem;color:var(--muted);line-height:1.85;font-size:1.05rem}
+@media(min-width:900px){.me-story__body{grid-template-columns:repeat(3,1fr);gap:2.5rem}}
+.me-story__body p{margin:0}
+.me-story__sign{grid-column:1/-1;font-family:var(--font-serif);font-style:italic;font-size:clamp(1.6rem,2.6vw,2.2rem);color:var(--rose-deep)!important;padding-top:1rem;border-top:1px solid var(--line)}
+/* CV section */
+.me-cvsec{background:var(--paper);border-top:1px solid var(--line)}
+.me-h2--sm{font-size:clamp(2.2rem,4vw,3.6rem);margin-bottom:2rem}
+.me-certs__more{background:transparent!important;border-style:dashed!important}
+.me-certs__more a{color:var(--rose-deep);font-weight:500}
+.me-timeline p{color:var(--muted);line-height:1.75;margin:0}
+.me-timeline .me-timeline__org{color:var(--rose-deep);margin:0 0 .5rem}
+.me-stats dd{font-variant-numeric:tabular-nums}
+.me-stats{gap:clamp(1.2rem,2.6vw,2.6rem)}
+.me-stats dd{font-size:clamp(2.2rem,3.2vw,3rem)}
+.me-quote__mark{position:static;display:block;height:.45em;font-size:1.6em;line-height:1;opacity:.6}
+@media(min-width:900px){.me-cv>div:last-child{position:sticky;top:110px;align-self:start}}

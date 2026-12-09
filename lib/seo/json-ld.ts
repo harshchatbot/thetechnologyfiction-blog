@@ -122,7 +122,7 @@ export function personJsonLd() {
     alternateName: profile.alternateNames,
     givenName: "Harshveer Singh",
     familyName: "Nirwan",
-    jobTitle: profile.jobTitle,
+    jobTitle: [profile.jobTitle, `${profile.currentRole.title}, ${profile.currentRole.org}`],
     description: profile.summary,
     image: absoluteUrl(profile.image),
     url: absoluteUrl(profile.slug),
@@ -136,6 +136,7 @@ export function personJsonLd() {
     nationality: { "@type": "Country", name: "India" },
     knowsAbout: profile.knowsAbout,
     worksFor: [
+      { "@type": "Organization", name: profile.currentRole.org, url: profile.currentRole.url },
       { "@type": "Organization", "@id": ORG_ID(), name: siteConfig.organizationName, url: siteConfig.siteUrl },
       { "@type": "Organization", name: "TechFi Labs", url: profile.links.techfiLabs }
     ],

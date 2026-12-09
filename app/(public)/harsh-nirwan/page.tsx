@@ -13,7 +13,7 @@ import { formatDate } from "@/lib/utils/format";
 export const revalidate = 600;
 
 const title = `${profile.name} (${profile.fullName}) · ${profile.jobTitle}, Jaipur`;
-const description = `${profile.name} is a ${profile.jobTitle} from Jaipur, India with ${profile.yearsInIt} years in IT. Data architecture, Salesforce integrations, AI agents, and founder of The Technology Fiction and TechFi Labs.`;
+const description = `${profile.name} (Harsh Veer Nirwan) is a ${profile.jobTitle} and engineering leader from Jaipur with ${profile.yearsInIt}+ years in enterprise software, Project Lead at Persistent Systems, founder of The Technology Fiction and TechFi Labs.`;
 
 export const metadata = {
   ...buildMetadata({ title, description, path: profile.slug, image: profile.image }),
@@ -30,14 +30,7 @@ export const metadata = {
   authors: [{ name: profile.name, url: profile.slug }]
 };
 
-const orbitChips = [
-  { label: "Data Cloud", ring: 1, at: 0 },
-  { label: "Apex", ring: 1, at: 120 },
-  { label: "Integration", ring: 1, at: 240 },
-  { label: "Agentforce", ring: 2, at: 60 },
-  { label: "Data model", ring: 2, at: 180 },
-  { label: "LWC", ring: 2, at: 300 }
-];
+const orbitChips = profile.orbit.map((label, i) => ({ label, ring: i % 2 === 0 ? 1 : 2, at: (i % 2 === 0 ? 0 : 60) + Math.floor(i / 2) * 120 }));
 
 export default async function HarshNirwanPage() {
   const posts = await getPublishedPosts().catch(() => []);
@@ -84,9 +77,10 @@ export default async function HarshNirwanPage() {
               )}
             </div>
             <dl className="me-stats me-in" style={{ ["--d" as string]: "620ms" }}>
-              <div><dt>Years in IT</dt><dd data-count={profile.yearsInIt} data-plus>{profile.yearsInIt}</dd></div>
-              <div><dt>Articles written</dt><dd data-count={posts.length}>{posts.length}</dd></div>
-              <div><dt>Products shipped</dt><dd data-count={profile.projects.length}>{profile.projects.length}</dd></div>
+              <div><dt>Years building</dt><dd data-count={profile.yearsInIt} data-plus>{profile.yearsInIt}</dd></div>
+              <div><dt>Certifications</dt><dd data-count={profile.certificationsTotal}>{profile.certificationsTotal}</dd></div>
+              <div><dt>SF Simplified posts</dt><dd data-count={profile.simplifiedEditions} data-plus>{profile.simplifiedEditions}</dd></div>
+              <div><dt>LinkedIn followers</dt><dd data-count={profile.linkedinFollowers} data-plus>{profile.linkedinFollowers.toLocaleString("en-IN")}</dd></div>
             </dl>
           </div>
 
@@ -107,7 +101,7 @@ export default async function HarshNirwanPage() {
                 <img src={profile.image} alt={`${profile.name}, ${profile.jobTitle}`} width={800} height={800} fetchPriority="high" />
               </picture>
             </div>
-            <div className="me-badge"><span className="me-dot" /> Open to architecture work</div>
+            <div className="me-badge"><span className="me-dot" /> Writing Salesforce Simplified</div>
           </div>
         </div>
         <a href="#short" className="me-scroll" aria-label="Scroll to introduction"><i /></a>
@@ -133,12 +127,30 @@ export default async function HarshNirwanPage() {
             <p className="me-lede">{profile.summary}</p>
             <dl className="me-facts">
               <div><dt>Based in</dt><dd>{profile.location.city}, {profile.location.region}, India</dd></div>
-              <div><dt>Role</dt><dd>{profile.jobTitle}</dd></div>
-              <div><dt>Experience</dt><dd>{profile.yearsInIt} years in IT</dd></div>
-              <div><dt>Focus</dt><dd>Data architecture, integrations, AI agents</dd></div>
+              <div><dt>Now</dt><dd>{profile.currentRole.title}, {profile.currentRole.org}</dd></div>
+              <div><dt>Experience</dt><dd>{profile.yearsInIt}+ years in enterprise software</dd></div>
+              <div><dt>Industries</dt><dd>{profile.industries.join(" · ")}</dd></div>
+              <div><dt>Certified</dt><dd>{profile.certificationsTotal}× Salesforce, incl. AI Specialist and Experience Cloud Consultant</dd></div>
               <div><dt>Founder of</dt><dd><Link href="/">The Technology Fiction</Link> · <a href={profile.links.techfiLabs} target="_blank" rel="noopener">TechFi Labs</a></dd></div>
               <div><dt>Elsewhere</dt><dd>{sameAsLinks.map((l, i) => (<span key={l.href}>{i > 0 && " · "}<a href={l.href} target="_blank" rel="me noopener noreferrer">{l.label}</a></span>))}</dd></div>
             </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* STORY ------------------------------------------------------------- */}
+      <section className="me-sec me-story">
+        <div className="me-wrap">
+          <p className="ttf-eyebrow">My story</p>
+          <blockquote className="me-quote" data-split>
+            <span className="me-quote__mark" aria-hidden="true">&ldquo;</span>
+            <SplitWords text={profile.story.quote} />
+          </blockquote>
+          <div className="me-story__body">
+            {profile.story.paragraphs.map((p, i) => (
+              <p key={i} data-reveal>{p}</p>
+            ))}
+            <p className="me-story__sign" data-reveal>{profile.story.signoff}</p>
           </div>
         </div>
       </section>
@@ -167,9 +179,9 @@ export default async function HarshNirwanPage() {
           <div className="me-head">
             <div>
               <p className="ttf-eyebrow">Work in public</p>
-              <h2 className="me-h2" data-split><SplitWords text="Salesforce, in plain English." /></h2>
+              <h2 className="me-h2" data-split><SplitWords text="Salesforce, simplified." /></h2>
             </div>
-            <p className="me-head__note" data-reveal>A visual series on LinkedIn that explains architecture topics (record locking, async Apex, governor limits) as short stories, not slides.</p>
+            <p className="me-head__note" data-reveal>Salesforce Simplified: {profile.simplifiedEditions}+ editions of posts and visual explainers, twice a week on LinkedIn. Architecture, integrations, security and engineering, told as short stories instead of slides.</p>
           </div>
           <div className="me-fan" data-me-fan>
             {profile.infographics.map((g, i) => (
@@ -180,7 +192,7 @@ export default async function HarshNirwanPage() {
             ))}
           </div>
           {linkedin && (
-            <p className="me-center"><a className="btn btn--ink" href={linkedin} target="_blank" rel="me noopener noreferrer">See the full series on LinkedIn ↗</a></p>
+            <p className="me-center"><a className="btn btn--ink" href={profile.links.linkedinActivity} target="_blank" rel="noopener noreferrer">See the full series on LinkedIn ↗</a></p>
           )}
 
           {latest.length > 0 && (
@@ -232,11 +244,12 @@ export default async function HarshNirwanPage() {
 
       {/* EXPERIENCE + CERTS (hidden until filled) ----------------------------- */}
       {(profile.experience.length > 0 || profile.certifications.length > 0) && (
-        <section className="me-sec">
+        <section className="me-sec me-cvsec">
           <div className="me-wrap me-cv">
             {profile.experience.length > 0 && (
               <div>
                 <p className="ttf-eyebrow">Experience</p>
+                <h2 className="me-h2 me-h2--sm" data-split><SplitWords text="Fourteen years, five companies." /></h2>
                 <ol className="me-timeline">
                   {profile.experience.map((e) => (
                     <li key={e.role + e.org} data-reveal>
@@ -252,10 +265,18 @@ export default async function HarshNirwanPage() {
             {profile.certifications.length > 0 && (
               <div>
                 <p className="ttf-eyebrow">Certifications</p>
+                <h2 className="me-h2 me-h2--sm" data-split><SplitWords text={`${profile.certificationsTotal}× certified.`} /></h2>
                 <ul className="me-certs">
                   {profile.certifications.map((c) => (
                     <li key={c.name} data-reveal><span>☁</span>{c.name}{c.year && <small>{c.year}</small>}</li>
                   ))}
+                  {profile.certificationsTotal > profile.certifications.length && (
+                    <li className="me-certs__more" data-reveal>
+                      <a href={`${profile.links.linkedin.replace(/\/$/, "")}/details/certifications/`} target="_blank" rel="noopener noreferrer">
+                        + {profile.certificationsTotal - profile.certifications.length} more on LinkedIn ↗
+                      </a>
+                    </li>
+                  )}
                 </ul>
                 {profile.links.trailblazer && (
                   <a className="me-link" href={profile.links.trailblazer} target="_blank" rel="me noopener noreferrer">Verify on Trailblazer →</a>

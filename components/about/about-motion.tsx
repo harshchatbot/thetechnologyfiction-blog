@@ -24,7 +24,7 @@ export function AboutMotion() {
         el.textContent = "0";
         const tick = (now: number) => {
           const t = Math.min(1, Math.max(0, (now - start) / dur));
-          el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+          el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))).toLocaleString("en-IN");
           if (t < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
