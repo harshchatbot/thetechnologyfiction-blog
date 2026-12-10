@@ -1,5 +1,5 @@
 /* ==========================================================================
-   /harsh-nirwan · "Neon Grid" profile page
+   /harsh-veer-nirwan · "Neon Grid" profile page
    A page-only colour grade: near-black navy, electric cyan, violet and a
    magenta spark. HUD details, a 3D data sphere, a perspective grid floor,
    scramble text, a terminal "whoami", scroll-linked reveals.
@@ -66,7 +66,7 @@
 .nx-status{display:inline-flex;align-items:center;gap:.7rem;margin:0;padding:.5rem .9rem;border:1px solid rgba(56,225,255,.25);border-radius:8px;background:rgba(8,14,28,.7);backdrop-filter:blur(8px);font:500 .68rem var(--font-mono);letter-spacing:.16em;color:var(--nx-cyan);max-width:100%}
 .nx-pulse{flex:none;width:8px;height:8px;border-radius:50%;background:var(--nx-lime);box-shadow:0 0 0 0 rgba(184,255,92,.7);animation:nx-ping 2s ease-out infinite}
 @keyframes nx-ping{70%{box-shadow:0 0 0 10px rgba(184,255,92,0)}100%{box-shadow:0 0 0 0 rgba(184,255,92,0)}}
-.nx .nx-name{margin:1.4rem 0 0;line-height:.86;font-size:clamp(4rem,11.5vw,10.5rem);letter-spacing:-.06em;font-weight:800}
+.nx .nx-name{margin:1.4rem 0 0;line-height:.86;font-size:clamp(3.6rem,9.4vw,8.4rem);letter-spacing:-.06em;font-weight:800}
 .nx-name>span{display:block}
 .nx-name__a{color:#f4f8ff;text-shadow:0 0 40px rgba(56,225,255,.25)}
 .nx-name__b{position:relative;width:max-content;max-width:100%}
@@ -365,3 +365,9 @@
   .nx-warp,.nx-grain,.nx-cursor{display:none}
   .nx-hero__inner,.nx-depthnum{transform:none!important;opacity:1!important}
 }
+
+/* two-card series: spread evenly */
+.nx-fan--2.is-open .nx-fan__card:nth-child(1){transform:translateX(-36%) translateY(6px) rotate(-5deg) rotateX(var(--rx)) rotateY(var(--ry))}
+.nx-fan--2.is-open .nx-fan__card:nth-child(2){transform:translateX(36%) translateY(6px) rotate(5deg) rotateX(var(--rx)) rotateY(var(--ry))}
+@media(max-width:700px){.nx-fan--2.is-open .nx-fan__card:nth-child(1){transform:translateX(-22%) rotate(-5deg)}.nx-fan--2.is-open .nx-fan__card:nth-child(2){transform:translateX(22%) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.nx-fan--2 .nx-fan__card:nth-child(1){transform:translateX(-36%) rotate(-5deg)}.nx-fan--2 .nx-fan__card:nth-child(2){transform:translateX(36%) rotate(5deg)}}

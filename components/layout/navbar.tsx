@@ -11,7 +11,7 @@ const links = [
   { href: "/roadmap", label: "Roadmap" },
   { href: "/blog", label: "Journal" },
   { href: "/salesforce-coaching", label: "Coaching" },
-  { href: "/harsh-nirwan", label: "About" },
+  { href: "/harsh-veer-nirwan", label: "About" },
   { href: "https://orgready.in", label: "Free practice", external: true },
 ];
 
@@ -20,7 +20,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   // Routes whose hero sits on the dark space backdrop.
-  const dark = pathname === "/" || pathname === "/harsh-nirwan";
+  const dark = pathname === "/" || pathname === "/harsh-veer-nirwan";
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {

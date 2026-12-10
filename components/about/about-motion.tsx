@@ -24,7 +24,7 @@ function scramble(el: HTMLElement, duration: number) {
 }
 
 /**
- * Motion for the /harsh-nirwan profile page (no animation library):
+ * Motion for the /harsh-veer-nirwan profile page (no animation library):
  * scroll progress, cursor spotlight, 3D data sphere, scramble text, role typer,
  * terminal typing, scroll-lit quote, timeline fill, tilt, magnetic buttons,
  * count-up stats and the infographic fan.

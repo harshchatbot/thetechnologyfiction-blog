@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/content/site-config";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories] = await Promise.all([getPublishedPosts(), getCategories()]);
 
-  const staticRoutes = ["", "/blog", "/roadmap", "/salesforce-coaching", "/harsh-nirwan"].map((path) => ({
+  const staticRoutes = ["", "/blog", "/roadmap", "/salesforce-coaching", "/harsh-veer-nirwan"].map((path) => ({
     url: `${siteConfig.siteUrl}${path}`,
   }));
 

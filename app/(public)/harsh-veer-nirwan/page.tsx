@@ -114,12 +114,12 @@ export default async function HarshNirwanPage() {
             </p>
             <h1 className="nx-name">
               <span className="nx-name__a nx-in" style={{ ["--d" as string]: "120ms" }}>
-                <span data-scramble data-scramble-slow>HARSH</span>
+                <span data-scramble data-scramble-slow>HARSH VEER</span>
               </span>
               <span className="nx-name__b nx-in" style={{ ["--d" as string]: "260ms" }} data-text="NIRWAN">
                 <span data-scramble data-scramble-slow>NIRWAN</span>
               </span>
-              <span className="nx-name__full nx-in" style={{ ["--d" as string]: "380ms" }}>{profile.fullName} · Harsh Veer Nirwan</span>
+              <span className="nx-name__full nx-in" style={{ ["--d" as string]: "380ms" }}>{profile.fullName} · {profile.jobTitle}</span>
             </h1>
             <p className="nx-typer nx-in" style={{ ["--d" as string]: "480ms" }}>
               <span className="nx-typer__prompt">&gt;</span>
@@ -131,7 +131,7 @@ export default async function HarshNirwanPage() {
               <a className="nx-btn nx-btn--glow" data-magnetic href={linkedin} target="_blank" rel="me noopener noreferrer">
                 <span>Connect on LinkedIn</span><i>↗</i>
               </a>
-              <FiButton className="nx-btn nx-btn--ghost" message="Hi Fi, tell me about Harsh Nirwan's work.">
+              <FiButton className="nx-btn nx-btn--ghost" message="Hi Fi, tell me about Harsh Veer Nirwan's work.">
                 <span>Ask Fi about me</span>
               </FiButton>
             </div>
@@ -190,7 +190,7 @@ export default async function HarshNirwanPage() {
         <div className="nx-wrap nx-split">
           <div>
             <Eyebrow n="01">The short answer</Eyebrow>
-            <h2 className="nx-h2" data-nx-reveal>Who is <span className="nx-grad">Harsh Nirwan?</span></h2>
+            <h2 className="nx-h2" data-nx-reveal>Who is <span className="nx-grad">Harsh Veer Nirwan?</span></h2>
             <p className="nx-elsewhere" data-nx-reveal>
               {elsewhere.map((l) => (
                 <a key={l.href} href={l.href} target="_blank" rel="me noopener noreferrer">{l.label} ↗</a>
@@ -268,7 +268,7 @@ export default async function HarshNirwanPage() {
             </div>
             <p className="nx-head__note" data-nx-reveal>{profile.simplifiedEditions}+ editions of posts and visual explainers, twice a week on LinkedIn. Architecture, integrations, security and engineering, told as short stories instead of slides.</p>
           </div>
-          <div className="nx-fan" data-nx-fan>
+          <div className={`nx-fan${profile.infographics.length === 2 ? " nx-fan--2" : ""}`} data-nx-fan>
             {profile.infographics.map((g, i) => (
               <figure key={g.title} className="nx-fan__card" style={{ ["--i" as string]: i }} data-tilt>
                 <img src={g.image} alt={g.alt} width={900} height={1125} loading="lazy" decoding="async" />

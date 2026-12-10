@@ -2,8 +2,9 @@
 const nextConfig = {
   async redirects() {
     return [
-      { source: "/about", destination: "/harsh-nirwan", permanent: true },
-      { source: "/harshveer-singh-nirwan", destination: "/harsh-nirwan", permanent: true }
+      { source: "/about", destination: "/harsh-veer-nirwan", permanent: true },
+      { source: "/harshveer-singh-nirwan", destination: "/harsh-veer-nirwan", permanent: true },
+      { source: "/harsh-nirwan", destination: "/harsh-veer-nirwan", permanent: true }
     ];
   },
   images: {

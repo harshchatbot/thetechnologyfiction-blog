@@ -1,15 +1,15 @@
 /**
- * Harsh Nirwan's public profile. One source of truth for the /harsh-nirwan page,
+ * Harsh Veer Nirwan's public profile. One source of truth for the /harsh-veer-nirwan page,
  * its Person / ProfilePage / FAQ schema, llms.txt and the blog author byline.
  *
  * Only verifiable facts go here. Empty arrays hide their section on the page,
  * so add certifications, experience and talks as they are confirmed.
  */
 export const profile = {
-  slug: "/harsh-nirwan",
-  name: "Harsh Nirwan",
+  slug: "/harsh-veer-nirwan",
+  name: "Harsh Veer Nirwan",
   fullName: "Harshveer Singh Nirwan",
-  alternateNames: ["Harsh Veer Nirwan", "Harshveer Singh Nirwan", "Harsh Veer Singh Nirwan", "Harshveer Nirwan"],
+  alternateNames: ["Harsh Nirwan", "Harshveer Singh Nirwan", "Harsh Veer Singh Nirwan", "Harshveer Nirwan"],
   jobTitle: "Salesforce Architect",
   currentRole: { title: "Project Lead", org: "Persistent Systems", url: "https://www.persistent.com" },
   headline: "Salesforce Architect · Engineering Leader · AI",
@@ -32,13 +32,17 @@ export const profile = {
   },
   /** One-paragraph direct answer. Written for people, search snippets and AI answers alike. */
   summary:
-    "Harsh Nirwan (Harsh Veer Nirwan) is a Salesforce Architect and engineering leader from Jaipur, India, with 14+ years building enterprise platforms across healthcare and life sciences, banking, aviation and telecom. He is a Project Lead at Persistent Systems, where he leads architecture and delivery of a business-critical Salesforce platform for a US life sciences organisation in an FDA-regulated environment. Outside work he built FieldLens and OrgReady, writes practical Salesforce guides on The Technology Fiction, and publishes the twice-weekly Salesforce Simplified series on LinkedIn.",
+    "Harsh Veer Nirwan is a Salesforce Architect and engineering leader from Jaipur, India, with 14+ years building enterprise platforms across healthcare and life sciences, banking, aviation and telecom. He started as a Java developer and later led BPM workflow programmes for a major Indian bank, integrating internal processes with core banking systems and the bank's mobile app through APIs. He is a Project Lead at Persistent Systems, where he leads architecture and delivery of a business-critical Salesforce platform for a US life sciences organisation in an FDA-regulated environment. Outside work he built FieldLens and OrgReady, writes practical Salesforce guides on The Technology Fiction, and publishes the twice-weekly Salesforce Simplified series on LinkedIn.",
   industries: ["Healthcare & Life Sciences", "Banking", "Aviation", "Telecom"],
   knowsAbout: [
     "Salesforce architecture",
     "Enterprise solution architecture",
     "Data architecture",
     "Salesforce integration",
+    "Java",
+    "Business process management (BPM)",
+    "Workflow automation",
+    "API integration",
     "Apex",
     "Lightning Web Components",
     "Experience Cloud",
@@ -66,7 +70,9 @@ export const profile = {
     "GxP · IQ/OQ/PQ",
     "ALCOA+",
     "Gearset CI/CD",
-    "REST · SOAP"
+    "REST · SOAP",
+    "Java",
+    "BPM workflows"
   ],
   orbit: ["Apex", "Experience Cloud", "Integration", "Agentforce", "Python", "LWC"],
   pillars: [
@@ -134,11 +140,6 @@ export const profile = {
       title: "Async Apex in Plain English",
       image: "/about/async-apex-plain-english.webp",
       alt: "Infographic: choosing between future, Queueable, Batch, Schedulable, Platform Events and Change Data Capture"
-    },
-    {
-      title: "Record Locking, Advanced",
-      image: "/about/race-conditions-advanced.webp",
-      alt: "Infographic: patterns for avoiding UNABLE_TO_LOCK_ROW and deadlocks in bulk Salesforce jobs"
     }
   ],
   /** Client names are deliberately left out; work is described by industry. */
@@ -169,7 +170,7 @@ export const profile = {
       org: "Wipro",
       period: "Mar 2017 – Jan 2022",
       body:
-        "Led banking process automation for a large bank's international operations: customer due diligence, personal-loan automation and account opening rolled out across Singapore, Hong Kong, Bahrain and Sri Lanka. Project manager and IT team lead."
+        "Led BPM workflow delivery for one of India's largest private banks. Designed and built internal banking processes (customer due diligence, personal-loan automation, account opening) on Java and BPM, integrated through APIs with many core and channel applications across the bank, including its mobile banking app. Rolled out across Singapore, Hong Kong, Bahrain and Sri Lanka as project manager and IT team lead."
     },
     {
       role: "Associate, DevOps IMS",
@@ -192,23 +193,23 @@ export const profile = {
   ] as Array<{ name: string; year?: string }>,
   faq: [
     {
-      q: "Who is Harsh Nirwan?",
-      a: "Harsh Nirwan (Harsh Veer Nirwan, full name Harshveer Singh Nirwan) is a Salesforce Architect and engineering leader based in Jaipur, India, with 14+ years in enterprise software. He is a Project Lead at Persistent Systems and writes about Salesforce on The Technology Fiction and LinkedIn."
+      q: "Who is Harsh Veer Nirwan?",
+      a: "Harsh Veer Nirwan (full name Harshveer Singh Nirwan, also written Harsh Nirwan) is a Salesforce Architect and engineering leader based in Jaipur, India, with 14+ years in enterprise software. He is a Project Lead at Persistent Systems and writes about Salesforce on The Technology Fiction and LinkedIn."
     },
     {
-      q: "What does Harsh Nirwan specialise in?",
-      a: "Salesforce architecture for regulated industries (healthcare, life sciences, banking): data modelling, integrations, Experience Cloud, audit trails, GxP validation and ALCOA+ data integrity, plus full-stack builds with Python, FastAPI and Next.js and AI agents."
+      q: "What does Harsh Veer Nirwan specialise in?",
+      a: "Salesforce architecture for regulated industries (healthcare, life sciences, banking): data modelling, integrations, Experience Cloud, audit trails, GxP validation and ALCOA+ data integrity, BPM workflow design and API integration from his Java years, plus full-stack builds with Python, FastAPI and Next.js and AI agents."
     },
     {
-      q: "Which Salesforce certifications does Harsh Nirwan hold?",
+      q: "Which Salesforce certifications does Harsh Veer Nirwan hold?",
       a: "He holds 9 certifications, including Salesforce Certified Experience Cloud Consultant, AI Specialist and AI Associate."
     },
     {
-      q: "Where can I learn from Harsh Nirwan?",
+      q: "Where can I learn from Harsh Veer Nirwan?",
       a: "Through his articles on The Technology Fiction, the free Salesforce career roadmap, and the Salesforce Simplified series on LinkedIn. He especially likes helping freshers and career switchers."
     },
     {
-      q: "How can I contact Harsh Nirwan?",
+      q: "How can I contact Harsh Veer Nirwan?",
       a: "The best way is LinkedIn. You can also ask Fi on this site or email hello@thetechnologyfiction.com."
     }
   ]

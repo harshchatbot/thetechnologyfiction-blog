@@ -21,7 +21,7 @@ export function Footer() {
             <div>
               <p className="ttf-eyebrow">Grow</p>
               <Link href="/salesforce-coaching">Coaching</Link>
-              <Link href="/harsh-nirwan">About Harsh Nirwan</Link>
+              <Link href="/harsh-veer-nirwan">About Harsh Veer Nirwan</Link>
               <a href="mailto:hello@thetechnologyfiction.com">Email us</a>
               <a href="https://wa.me/917976111087" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
             </div>
