@@ -2,6 +2,7 @@ import Link from "next/link";
 import "./about.css";
 import { JsonLd } from "@/components/layout/json-ld";
 import { FiButton } from "@/components/fi/fi-button";
+import { Cosmos } from "@/components/about/cosmos";
 import { AboutMotion } from "@/components/about/about-motion";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbJsonLd, faqJsonLd, personJsonLd, profilePageJsonLd } from "@/lib/seo/json-ld";
@@ -87,6 +88,7 @@ export default async function HarshNirwanPage() {
       <div className="nx-progress" aria-hidden="true"><span data-nx-progress /></div>
       <div className="nx-spot" data-nx-spot aria-hidden="true" />
       <div className="nx-bg" aria-hidden="true" />
+      <Cosmos />
       <canvas className="nx-warp" data-nx-warp aria-hidden="true" />
       <div className="nx-grain" aria-hidden="true" />
       <div className="nx-cursor" data-nx-cursor aria-hidden="true"><i /></div>
@@ -94,18 +96,6 @@ export default async function HarshNirwanPage() {
       {/* HERO ------------------------------------------------------------ */}
       <section className="nx-hero" data-nx-hero>
         <canvas className="nx-sphere" data-nx-sphere aria-hidden="true" />
-        <div className="nx-depth" aria-hidden="true">
-          <span className="nx-neb nx-neb--a" /><span className="nx-neb nx-neb--b" /><span className="nx-neb nx-neb--c" />
-          {[
-            { c: "nx-obj--cube1", k: "cube" }, { c: "nx-obj--cube2", k: "cube" }, { c: "nx-obj--ring1", k: "ring" }, { c: "nx-obj--ring2", k: "ring" }, { c: "nx-obj--oct", k: "oct" }
-          ].map((o) => (
-            <span key={o.c} className={`nx-obj ${o.c}`}>
-              {o.k === "cube" && <span className="nx-cube">{["f", "b", "l", "r", "t", "d"].map((f) => <i key={f} className={`nx-cube__${f}`} />)}</span>}
-              {o.k === "ring" && <span className="nx-torus"><i /><i /><i /></span>}
-              {o.k === "oct" && <span className="nx-oct"><i /><i /><i /><i /></span>}
-            </span>
-          ))}
-        </div>
         <div className="nx-hero__inner">
           <div className="nx-hero__copy">
             <p className="nx-status nx-in" style={{ ["--d" as string]: "0ms" }}>
