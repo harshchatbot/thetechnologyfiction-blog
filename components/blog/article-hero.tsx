@@ -4,6 +4,8 @@ import type { Post } from "@/types/content";
 import { Badge } from "@/components/ui/badge";
 import { editorialTopic } from "@/lib/content/editorial-topics";
 import { formatDate } from "@/lib/utils/format";
+import { isOwner } from "@/lib/seo/json-ld";
+import { profile } from "@/lib/content/profile";
 
 export function ArticleHero({ post }: { post: Post }) {
   return (
@@ -28,7 +30,14 @@ export function ArticleHero({ post }: { post: Post }) {
           {post.subtitle || post.excerpt}
         </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-steel">
-          <span>{post.author.name}</span>
+          {isOwner(post.author.name) ? (
+            <Link href={profile.slug} rel="author" className="inline-flex items-center gap-2 font-medium text-ink hover:text-accent">
+              <img src="/about/harshveer-singh-nirwan-480.webp" alt="" width={24} height={24} className="h-6 w-6 rounded-full object-cover" />
+              {profile.name}
+            </Link>
+          ) : (
+            <span>{post.author.name}</span>
+          )}
           <span>{formatDate(post.publishedAt)}</span>
           <span>Updated {formatDate(post.updatedAt)}</span>
           <span>{post.readingTime} min read</span>

@@ -2,11 +2,16 @@ import { postCanonicalUrl } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/utils/format";
 import { siteConfig } from "@/lib/content/site-config";
 import type { Category, Post } from "@/types/content";
+import { profile, profileSameAs } from "@/lib/content/profile";
+
+export const PERSON_ID = () => absoluteUrl(`${profile.slug}#person`);
+export const ORG_ID = () => absoluteUrl("/#organization");
 
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID(),
     name: siteConfig.organizationName,
     url: siteConfig.siteUrl,
     logo: absoluteUrl(siteConfig.organizationLogo || "/")
@@ -45,11 +50,9 @@ export function articleJsonLd(post: Post) {
     image: post.featuredImage?.url ? [post.featuredImage.url] : undefined,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
-    author: {
-      "@type": "Person",
-      name: post.author.name,
-      description: post.author.role
-    },
+    author: isOwner(post.author.name)
+      ? { "@type": "Person", "@id": PERSON_ID(), name: profile.name, url: absoluteUrl(profile.slug) }
+      : { "@type": "Person", name: post.author.name, description: post.author.role },
     publisher: {
       "@type": "Organization",
       name: siteConfig.organizationName,
@@ -100,5 +103,70 @@ export function categoryJsonLd(category: Category, postsCount: number) {
     url: absoluteUrl(`/category/${category.slug}`),
     isPartOf: absoluteUrl("/blog"),
     numberOfItems: postsCount
+  };
+}
+
+/** Posts imported from WordPress use several spellings of the owner's name. */
+export function isOwner(name?: string) {
+  const n = (name || "").toLowerCase();
+  return n.includes("harsh") || n.includes("nirwan") || n === "admin" || n === "the technology fiction";
+}
+
+export function personJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": PERSON_ID(),
+    name: profile.name,
+    alternateName: profile.alternateNames,
+    givenName: "Harshveer Singh",
+    familyName: "Nirwan",
+    jobTitle: [profile.jobTitle, `${profile.currentRole.title}, ${profile.currentRole.org}`],
+    description: profile.summary,
+    image: absoluteUrl(profile.image),
+    url: absoluteUrl(profile.slug),
+    email: `mailto:${profile.email}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: profile.location.city,
+      addressRegion: profile.location.region,
+      addressCountry: "IN"
+    },
+    nationality: { "@type": "Country", name: "India" },
+    knowsAbout: profile.knowsAbout,
+    worksFor: { "@type": "Organization", name: profile.currentRole.org, url: profile.currentRole.url },
+    hasCredential: profile.certifications.length
+      ? profile.certifications.map((c) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: c.name,
+          credentialCategory: "certification",
+          recognizedBy: { "@type": "Organization", name: "Salesforce" }
+        }))
+      : undefined,
+    sameAs: profileSameAs()
+  };
+}
+
+export function profilePageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: absoluteUrl(profile.slug),
+    name: `${profile.name}, ${profile.jobTitle}`,
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", name: siteConfig.siteName, url: siteConfig.siteUrl },
+    mainEntity: { "@id": PERSON_ID() }
+  };
+}
+
+export function faqJsonLd(items: Array<{ q: string; a: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a }
+    }))
   };
 }

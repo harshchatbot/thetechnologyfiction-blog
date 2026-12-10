@@ -11,6 +11,7 @@ const links = [
   { href: "/roadmap", label: "Roadmap" },
   { href: "/blog", label: "Journal" },
   { href: "/salesforce-coaching", label: "Coaching" },
+  { href: "/harsh-veer-nirwan", label: "About" },
   { href: "https://orgready.in", label: "Free practice", external: true },
 ];
 
@@ -18,6 +19,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  // Routes whose hero sits on the dark space backdrop.
+  const dark = pathname === "/" || pathname === "/harsh-veer-nirwan";
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -28,7 +31,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="nav" data-tone={pathname === "/" ? "space" : "paper"} data-scrolled={scrolled || open || pathname !== "/" ? "1" : "0"}>
+    <header className="nav" data-tone={dark ? "space" : "paper"} data-scrolled={scrolled || open || !dark ? "1" : "0"}>
       <div className="nav-inner">
         <BrandLogo />
         <nav aria-label="Primary navigation" className="nav-links">
